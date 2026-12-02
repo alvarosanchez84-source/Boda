@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Álvaro y Dani</title>
+<meta name="description" content="Nos casamos el 18 de junio de 2027. Toda la info del finde y confirmación de asistencia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alvarosanchez84-source.github.io/Boda/">
+<meta property="og:title" content="Álvaro y Dani · ¡Nos casamos!">
+<meta property="og:description" content="18 de junio de 2027. Toda la info del finde y la confirmación de asistencia.">
+<meta property="og:image" content="https://alvarosanchez84-source.github.io/Boda/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender and elegant: a wedding weekend among friends
+   IDEA a pencil-drawn invitation card that opens into a little book of the weekend
+   PICTURE their own graphite portrait, framed by hand-drawn olive sprigs
+   COLOUR white paper, graphite ink, olive-leaf sage accent; night is graphite paper
+   TYPE Great Vibes for the names only + Jost
+   LAYOUT portrait across the top with names over its foot; days, rooms and RSVP as bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141615);--ink:light-dark(#262826,#ecebe6);--soft:light-dark(#5d625d,#b4b8b2);--sage:light-dark(#5f7d58,#a7c49f);--line:light-dark(#dfe3dc,#2e332e);--panel:light-dark(#f4f6f2,#1c1f1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav .mono{font:400 28px/1 "Great Vibes",cursive;margin-right:auto;text-decoration:none}
+nav a.l{font-size:15px;text-decoration:none;padding:8px 2px;color:var(--soft)}
+nav a.l:hover{color:var(--ink)}
+.hero{position:relative;text-align:center;padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(32px,5vw,64px)}
+.frame{position:relative;max-width:760px;margin:0 auto}
+.frame{background:#fff;border-radius:18px;overflow:hidden}
+.frame img{width:100%;height:auto}
+.frame::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.names{font:400 clamp(58px,11vw,118px)/1 "Great Vibes",cursive;margin:.2em 0 0;position:relative;z-index:1;letter-spacing:0;text-wrap:balance}
+.date{font-size:clamp(18px,2.4vw,22px);font-weight:400;margin:14px 0 4px}
+.sub{color:var(--soft);margin:0 auto;max-width:34em}
+.heart{display:block;margin:20px auto 0;width:70px;color:var(--sage)}
+.count{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);margin-top:26px;flex-wrap:wrap}
+.count div{text-align:center;min-width:4.2em}
+.count b{display:block;font:500 clamp(30px,5vw,44px)/1 Jost,sans-serif;font-variant-numeric:tabular-nums;color:var(--sage)}
+.count span{font-size:14px;color:var(--soft)}
+h2{font:500 clamp(32px,4.6vw,46px)/1.05 Jost,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2 + p.lead{color:var(--soft);margin:0 0 34px;max-width:38em}
+.tint{background:var(--panel);border-block:1px solid var(--line)}
+.days{display:grid;gap:0;border-top:1px solid var(--line)}
+.day{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:8px 32px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line)}
+.day .when{font:400 44px/1 "Great Vibes",cursive;color:var(--sage)}
+.day .when small{display:block;font:400 14px/1.4 Jost,sans-serif;color:var(--soft);margin-top:6px}
+.day h3{font:500 22px/1.25 Jost,sans-serif;margin:2px 0 6px}
+.day p{margin:0;color:var(--soft)}
+.day svg{width:84px;height:84px;color:var(--sage)}
+.cal .map{font-size:14px}
+.map{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:8px 16px 8px 12px;border:1px solid var(--sage);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:400;font-size:15px}
+.map:hover{background:color-mix(in srgb,var(--sage) 12%,transparent)}
+.map svg,.day .map svg{width:18px;height:18px;flex:none;color:var(--sage)}
+.cal{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.trips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;border-top:1px solid var(--line);padding-top:24px}
+.trip h3{font:500 20px/1.25 Jost,sans-serif;margin:0 0 6px}
+.trip p{margin:0;color:var(--soft)}
+.map.in{margin-top:auto;align-self:flex-start}
+.card .fine{margin-bottom:16px}
+.thanks{max-width:760px;border:1px solid var(--sage);border-radius:14px;padding:26px}
+.thanks h3{font:500 26px/1.2 Jost,sans-serif;margin:0 0 6px}
+.thanks p{color:var(--soft);margin:0 0 16px}
+.err{color:#c0392b}
+.stay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;display:flex;flex-direction:column}
+.card h3{font:500 22px/1.2 Jost,sans-serif;margin:0 0 4px}
+.card .note{color:var(--soft);font-size:15px;margin:0 0 18px}
+.price{font:500 clamp(40px,6vw,56px)/1 Jost,sans-serif;color:var(--sage);white-space:nowrap}
+.price small{font:400 15px Jost,sans-serif;color:var(--soft);margin-left:6px}
+.rows{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.rows li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows li b{font-weight:500;white-space:nowrap}
+.rows li span{color:var(--soft)}
+.fine{font-size:14px;color:var(--soft);margin:14px 0 0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;max-width:760px}
+.full{grid-column:1/-1}
+label,legend{font-size:15px;font-weight:500;display:block;margin-bottom:6px}
+input[type=text],input[type=number],select,textarea{width:100%;font:300 16px/1.4 Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.seg label:focus-within{outline:2px solid var(--sage);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{margin:0;font-weight:400;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;display:flex;align-items:center}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--sage);border-color:var(--sage);color:var(--bg);font-weight:500}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{font:500 16px Jost,sans-serif;border-radius:999px;padding:13px 26px;min-height:48px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;border:1px solid var(--sage)}
+.btn.main{background:var(--sage);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.06)}
+#msg{font-size:14px;color:var(--sage);min-height:1.4em}
+footer{text-align:center;color:var(--soft);font-size:15px}
+footer .names{font-size:clamp(44px,7vw,64px);margin:0 0 6px;color:var(--ink)}
+.sprig{position:absolute;width:clamp(70px,13vw,150px);color:var(--soft);opacity:.7;pointer-events:none}
+@media(max-width:720px){.trips{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr) auto}.day .when{grid-column:1/-1}.stay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:16px}nav a.l,nav .mono{flex:none}form{grid-template-columns:minmax(0,1fr)}nav a.l{font-size:14px}.day svg{width:64px;height:64px}}
+@media(prefers-reduced-motion:no-preference){.hero .frame{animation:in 1.4s ease-out both}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+
+.line{position:relative;padding-left:64px;max-width:720px}
+.line::before{content:"";position:absolute;left:23px;top:6px;bottom:6px;width:0;border-left:3px dashed color-mix(in srgb,var(--sage) 55%,transparent)}
+.line ol{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.st{position:relative}
+.st::before{content:"";position:absolute;left:-49px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--sage)}
+.st.last::before{background:#7d2e35;border-color:#7d2e35;width:20px;height:20px;left:-51px;top:3px}
+.st h3{font:500 21px/1.25 Jost,sans-serif;margin:0 0 4px}
+.st.last h3{font:400 40px/1 "Great Vibes",cursive;color:var(--sage)}
+.st p{margin:0;color:var(--soft);max-width:34em}
+.train{position:absolute;left:10px;top:0;width:30px;height:48px;z-index:1;transition:transform .15s linear;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.fold{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.fold summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";font:300 28px/1 Jost,sans-serif;color:var(--sage);transition:transform .3s}
+.fold[open] summary::after{transform:rotate(45deg)}
+.fold .stay{padding:0 18px 18px}
+.fold .card{background:var(--panel)}
+.years{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.years b{font:500 clamp(64px,12vw,96px)/.9 Jost,sans-serif;color:var(--sage);letter-spacing:-.03em}
+.years span{font-size:20px;line-height:1.2}
+.years small{font-size:15px;color:var(--soft)}
+/* ---- prueba: sobre, caligrafía, mapa, confeti ---- */
+body.locked{overflow:hidden}
+#env{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 30%,#fff 0%,#eef1ea 70%,#e2e7dc 100%);transition:opacity .9s ease .2s,visibility 0s linear 1.1s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#env.gone{opacity:0;visibility:hidden}
+.envbox{position:relative;width:min(86vw,420px);aspect-ratio:1.45;perspective:1400px}
+.ebody{position:absolute;inset:0;background:#f7f8f4;border-radius:6px;box-shadow:0 18px 40px -18px rgba(40,50,40,.45),0 2px 0 rgba(0,0,0,.04);overflow:hidden}
+.ebody::before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.6%,#d9ded3 50%,transparent 50.4%),linear-gradient(-32deg,transparent 49.6%,#d9ded3 50%,transparent 50.4%);opacity:.9}
+.ecard{position:absolute;left:6%;right:6%;top:8%;height:84%;background:#fff;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);overflow:hidden;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .55s;z-index:1}
+.ecard img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.efront{position:absolute;inset:0;z-index:2;pointer-events:none}
+.efront svg{width:100%;height:100%;display:block}
+.eflap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.3,1) .15s;z-index:3;transform-style:preserve-3d}
+.eflap svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
+.seal{position:absolute;left:50%;top:62%;width:clamp(64px,19vw,86px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;transition:transform .45s ease,opacity .45s ease}
+.seal svg{width:100%;height:100%;overflow:visible}
+.seal text{font:400 30px "Great Vibes",cursive;fill:#f3e9e4}
+.hint{position:absolute;left:0;right:0;top:calc(100% + 26px);text-align:center;font:400 16px Jost,sans-serif;color:#5d625d;animation:pulse 1.8s ease-in-out infinite}
+.hint b{display:block;font:400 34px/1.1 "Great Vibes",cursive;color:#262826;margin-bottom:4px}
+@keyframes pulse{50%{opacity:.45}}
+#env.open .seal{transform:translate(-50%,-50%) scale(1.25) rotate(-12deg);opacity:0}
+#env.open .eflap{transform:rotateX(180deg);z-index:0}
+#env.open .ecard{transform:translateY(-58%)}
+#env.open .hint{opacity:0;animation:none;transition:opacity .3s}
+#mus{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--sage);background:var(--bg);color:var(--sage);display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);cursor:pointer}
+#mus svg{width:22px;height:22px}
+#mus.off .wave{display:none}
+#mus:not(.off) .slash{display:none}
+.hand{display:block;width:min(100%,720px);height:auto;margin:.1em auto 0;overflow:visible}
+.hand text{font:400 120px "Great Vibes",cursive;fill:var(--ink);fill-opacity:0;stroke:var(--ink);stroke-width:1.1;stroke-dasharray:2400;stroke-dashoffset:2400}
+.go .hand text{animation:write 3.2s ease-in-out .2s forwards,ink 1s ease 2.6s forwards}
+@keyframes write{to{stroke-dashoffset:0}}
+@keyframes ink{to{fill-opacity:1;stroke-width:0}}
+.sprig{transform-origin:0 100%;transform:scale(.2);opacity:0;transition:transform 2.2s cubic-bezier(.2,.8,.2,1) .4s,opacity 1.2s ease .4s}
+.sprig.r{transform-origin:50% 100%}
+.go .sprig{transform:scale(1);opacity:.7}
+.go .sprig.r{transform:scaleX(-1)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.mapwrap{position:relative;margin:6px 0 28px;border:1px solid var(--line);border-radius:16px;background:#fdfdfb;overflow:hidden}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mapwrap text{font-family:Jost,sans-serif;fill:#3a3d3a}
+.mapwrap .big{font:400 44px "Great Vibes",cursive;fill:#262826}
+.mapwrap a{cursor:pointer}
+.mapwrap a:hover circle.pt{r:13}
+.mapnote{font-size:14px;color:var(--soft);margin:-20px 0 28px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+.demo{background:#262826;color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hand text{fill-opacity:1;stroke-width:0;animation:none!important}.sprig{transform:none;opacity:.7}}
+.credit{font-size:13px;opacity:.75;max-width:40em;margin:18px auto 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="leaf" viewBox="0 0 20 40"><path d="M10 1C3 10 2 26 10 39C18 26 17 10 10 1Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M10 4V37M10 14l-4-4M10 20l4-4M10 26l-4-4M10 31l4-4" stroke="currentColor" stroke-width=".7" fill="none"/></symbol>
+ <symbol id="sprig" viewBox="0 0 120 160"><path d="M14 156C40 110 62 64 108 6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <use href="#leaf" x="20" y="96" width="16" height="34" transform="rotate(-60 28 113)"/><use href="#leaf" x="34" y="104" width="16" height="34" transform="rotate(40 42 121)"/>
+  <use href="#leaf" x="40" y="66" width="16" height="34" transform="rotate(-62 48 83)"/><use href="#leaf" x="54" y="74" width="16" height="34" transform="rotate(38 62 91)"/>
+  <use href="#leaf" x="62" y="36" width="15" height="32" transform="rotate(-64 69 52)"/><use href="#leaf" x="76" y="44" width="15" height="32" transform="rotate(36 83 60)"/>
+  <use href="#leaf" x="88" y="6" width="14" height="28" transform="rotate(30 95 20)"/></symbol>
+</svg>
+
+<div id="env" role="button" tabindex="0" aria-label="Abrir la invitación">
+ <div class="envbox">
+  <div class="ebody"></div>
+  <div class="ecard"><img src="retrato.jpg" alt=""></div>
+  <div class="efront"><svg viewBox="0 0 420 290" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L210 168L420 0V290H0Z" fill="#f2f4ef"/><path d="M0 290L190 150M420 290L230 150" stroke="#d9ded3" stroke-width="1.2" fill="none"/><path d="M0 0L210 168L420 0" stroke="#e3e7de" fill="none"/></svg></div>
+  <div class="eflap"><svg viewBox="0 0 420 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H420L210 178Z" fill="#eef1ea" stroke="#d6dbd0" stroke-width="1"/></svg></div>
+  <div class="seal"><svg viewBox="0 0 100 100" aria-hidden="true">
+   <path d="M50 3c8 0 10 5 17 7s12 0 16 6-1 11 2 17 8 8 8 17-6 10-8 17 2 12-3 17-10 1-16 4-8 9-16 9-10-6-17-8-12 1-16-4 1-11-2-17-8-9-8-17 6-10 8-17-2-12 3-17 10-1 16-4 8-9 16-9Z" fill="#7d2e35"/>
+   <circle cx="50" cy="50" r="33" fill="none" stroke="#5f1f26" stroke-width="2"/><circle cx="50" cy="50" r="29" fill="none" stroke="#a24a52" stroke-width=".8" opacity=".7"/>
+   <text x="50" y="60" text-anchor="middle">Á&amp;D</text></svg></div>
+  <p class="hint"><b>Álvaro y Dani</b>Toca para abrir la invitación</p>
+ </div>
+</div>
+<button id="mus" class="off" type="button" aria-label="Música" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="1.7"/></svg></button>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+ <a class="mono" href="#inicio">Á &amp; D</a>
+ <a class="l" href="#plan">El plan</a>
+ <a class="l" href="#llegar">Cómo llegar</a>
+ <a class="l" href="#alojamiento">Alojamiento</a>
+ <a class="l" href="#confirmar">Confirmar</a>
+</div></nav>
+
+<header class="band hero" id="inicio">
+ <svg class="sprig" style="left:max(2vw,6px);top:30px" aria-hidden="true"><use href="#sprig"/></svg>
+ <svg class="sprig r" style="right:max(2vw,6px);top:30px" aria-hidden="true"><use href="#sprig"/></svg>
+ <div class="frame"><img src="retrato.jpg" alt="Retrato a lápiz de Álvaro y Dani sonriendo" width="768" height="485"></div>
+ <h1 class="names" aria-label="Álvaro y Dani"><svg class="hand" viewBox="0 0 760 170" aria-hidden="true"><text x="380" y="122" text-anchor="middle">Álvaro y Dani</text></svg></h1>
+ <p class="date">Nos casamos el 18 de junio de 2027</p>
+ <p class="sub">Y como un día se nos queda corto, os queremos con nosotros todo el fin de semana.</p>
+ <svg class="heart" viewBox="0 0 70 30" aria-hidden="true"><path d="M2 15H22M48 15H68" stroke="currentColor" stroke-width="1"/><path d="M30 10c-3-5-9-2-7 3 1 3 7 8 7 8s6-5 7-8c2-5-4-8-7-3Zm10 0c-3-5-9-2-7 3 1 3 7 8 7 8s6-5 7-8c2-5-4-8-7-3Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+ <div class="count" id="count" aria-label="Cuenta atrás">
+  <div><b id="cd">—</b><span>días</span></div>
+  <div><b id="ch">—</b><span>horas</span></div>
+  <div><b id="cm">—</b><span>minutos</span></div>
+ </div>
+ <div class="cal">
+  <a class="map" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20%C3%81lvaro%20y%20Dani&amp;dates=20270618/20270620&amp;details=Barbacoa%20el%20viernes%20en%20Finca%20La%20Cerezuela%20y%20el%20gran%20d%C3%ADa%20el%20s%C3%A1bado.%20Toda%20la%20info%3A%20https%3A%2F%2Falvarosanchez84-source.github.io%2FBoda%2F&amp;location=Finca%20La%20Cerezuela%2C%20El%20Campillo%2C%20Huelva" target="_blank" rel="noopener">Añadir a Google Calendar</a>
+  <a class="map" href="boda-alvaro-y-dani.ics">Añadir al calendario del iPhone u otros</a>
+ </div>
+</header>
+
+<section class="band tint" id="historia"><div class="wrap">
+ <h2 data-rv>Nuestra historia</h2>
+ <div class="years" data-rv><b>16</b><span>años de trayecto<br><small>2011 – 2027</small></span></div>
+ <p class="lead">Una historia de chats, trenes y kilómetros. Muy resumida, pero más o menos así.</p>
+ <div class="line" id="line">
+  <svg class="train" id="train" viewBox="0 0 40 64" aria-hidden="true"><rect x="6" y="4" width="28" height="54" rx="12" fill="#5f7d58"/><rect x="11" y="12" width="18" height="12" rx="3" fill="#fff"/><rect x="11" y="30" width="18" height="6" rx="2" fill="#fff" opacity=".8"/><rect x="11" y="40" width="18" height="6" rx="2" fill="#fff" opacity=".8"/><circle cx="20" cy="54" r="2" fill="#fff"/></svg>
+  <ol><li class="st" data-rv><h3>2011 · Todo empezó en un chat</h3><p>Empezamos a hablar y ya no paramos: todos los días, a todas horas.</p></li><li class="st" data-rv><h3>10 de junio de 2011 · Madrid</h3><p>Dani vino a Madrid a conocer a Álvaro. Ese día lo cambió todo.</p></li><li class="st" data-rv><h3>Cáceres, la ciudad del amor</h3><p>Nuestro primer destino juntos. Desde entonces, para nosotros, es la ciudad del amor.</p></li><li class="st" data-rv><h3>Años de AVE</h3><p>Cada mes, un tren y un hotel: Sevilla, Madrid, Cáceres… Años de idas y venidas.</p></li><li class="st" data-rv><h3>Por fin, juntos en Madrid</h3><p>Dani encontró trabajo en Madrid y empezamos a vivir juntos.</p></li><li class="st last" data-rv><h3>18 · 06 · 2027</h3><p>Dieciséis años después, el siguiente billete es el más especial, y queremos compartirlo con vosotros.</p></li></ol>
+ </div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2 data-rv>El plan del fin de semana</h2>
+ <p class="lead">Dos días para celebrarlo a lo grande. Los horarios irán aquí en cuanto los tengamos cerrados.</p>
+ <div class="days">
+  <article class="day" data-rv>
+   <div class="when">Viernes</div>
+   <div><h3>Barbacoa en Finca La Cerezuela</h3><p>Para reencontrarnos, brindar y ir entonando el cuerpo. Venid con hambre y con ganas.</p><p>El Campillo, Huelva</p><a class="map" href="https://maps.app.goo.gl/kAu5ssdGcfV4EFs97" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Cómo llegar</a></div>
+   <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M18 40h48c0 14-10 22-24 22S18 54 18 40Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 40h56M30 62l-8 16M54 62l8 16M42 62v16" stroke="currentColor" stroke-width="1.4"/><path d="M32 32c-4-5 4-8 0-14M42 32c-4-5 4-8 0-14M52 32c-4-5 4-8 0-14" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+  </article>
+  <article class="day" data-rv>
+   <div class="when">Sábado</div>
+   <div><h3>¡El gran día y el banquete!</h3><p>Banquete y fiesta hasta que el cuerpo aguante. Más instrucciones muy pronto.</p></div>
+   <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M26 14h16l-2 22c0 6-12 6-12 0Z M58 14H42" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M34 42v26M26 70h16" stroke="currentColor" stroke-width="1.4"/><path d="M44 14h16l-2 22c0 6-12 6-12 0Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M52 42v26M44 70h16" stroke="currentColor" stroke-width="1.4"/><path d="M42 6l2 4M36 8l3 3M48 8l-3 3" stroke="currentColor" stroke-width="1.1"/></svg>
+  </article>
+ </div>
+</div></section>
+
+<section class="band" id="llegar"><div class="wrap">
+ <h2 data-rv>Cómo llegar</h2>
+ <p class="lead">Todo pasa en la Cuenca Minera de Huelva: la finca está en El Campillo y el alojamiento, a pocos minutos, en Minas de Riotinto. Tenéis las ubicaciones en el plan y en cada alojamiento.</p>
+<div class="mapwrap" id="mapa">
+ <svg viewBox="0 0 800 520" role="img" aria-label="Mapa de la zona con las rutas desde Madrid, Sevilla y Huelva hasta Minas de Riotinto y El Campillo">
+  <defs>
+   <pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#cfd5c8" stroke-width="1"/></pattern>
+   <filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+  </defs>
+  <g filter="url(#pencil)" fill="none" stroke="#9aa394" stroke-width="1.3">
+   <path d="M40 120c40-40 90-60 130-38s60 10 90-14 80-30 110 2" stroke-opacity=".6"/>
+   <path d="M480 300c30-20 70-26 100-6s50 4 80-12" stroke-opacity=".5"/>
+   <path d="M90 90q30-60 60 0z M130 98q35-70 70 0z M250 110q28-55 56 0z M520 120q34-66 68 0z M600 110q26-50 52 0z" fill="url(#hat)"/>
+   <path d="M0 500C80 470 120 488 200 470" stroke="#9bb4c4" stroke-width="2"/>
+  </g>
+  <path id="rM" d="M790 30C690 70 560 110 462 180" fill="none" stroke="#262826" stroke-width="2.2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path id="rS" d="M650 430C590 380 530 300 446 222" fill="none" stroke="#5f7d58" stroke-width="2.2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path id="rH" d="M160 445C220 380 270 320 330 278" fill="none" stroke="#5f7d58" stroke-width="2.2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <g><rect x="-15" y="-9" width="30" height="16" rx="4" fill="#5f7d58"/><rect x="-6" y="-5" width="13" height="6" rx="1.5" fill="#fff"/><circle cx="-8" cy="9" r="3.4" fill="#262826"/><circle cx="8" cy="9" r="3.4" fill="#262826"/><animateMotion dur="6s" begin="0s" repeatCount="indefinite"><mpath href="#rM"/></animateMotion></g><g><rect x="-15" y="-9" width="30" height="16" rx="4" fill="#5f7d58"/><rect x="-6" y="-5" width="13" height="6" rx="1.5" fill="#fff"/><circle cx="-8" cy="9" r="3.4" fill="#262826"/><circle cx="8" cy="9" r="3.4" fill="#262826"/><animateMotion dur="5s" begin="1.5s" repeatCount="indefinite"><mpath href="#rS"/></animateMotion></g><g><rect x="-15" y="-9" width="30" height="16" rx="4" fill="#5f7d58"/><rect x="-6" y="-5" width="13" height="6" rx="1.5" fill="#fff"/><circle cx="-8" cy="9" r="3.4" fill="#262826"/><circle cx="8" cy="9" r="3.4" fill="#262826"/><animateMotion dur="5s" begin="3s" repeatCount="indefinite"><mpath href="#rH"/></animateMotion></g>
+  <text x="590" y="44" font-size="22">Desde Madrid</text><text x="590" y="70" font-size="20" fill="#5f7d58">≈ 6 h en coche</text>
+  <a href="https://maps.google.com/?q=Sevilla" target="_blank" rel="noopener"><circle class="pt" cx="650" cy="430" r="9" fill="#fff" stroke="#262826" stroke-width="2.5"/><text x="600" y="476" class="big">Sevilla</text><text x="600" y="504" font-size="20" fill="#5f7d58">≈ 1 h en coche</text></a>
+  <a href="https://maps.google.com/?q=Huelva" target="_blank" rel="noopener"><circle class="pt" cx="160" cy="445" r="9" fill="#fff" stroke="#262826" stroke-width="2.5"/><text x="40" y="420" class="big">Huelva</text><text x="190" y="450" font-size="20" fill="#5f7d58">≈ 1 h en coche</text></a>
+  <text x="478" y="172" class="big" style="font-size:38px">Minas de Riotinto</text>
+  <a href="https://maps.app.goo.gl/8P82oadYXufcFNZD9" target="_blank" rel="noopener"><circle class="pt" cx="440" cy="212" r="10" fill="#fff" stroke="#5f7d58" stroke-width="3"/><circle cx="496" cy="204" r="6" fill="#fff" stroke="#5f7d58" stroke-width="2.5"/><text x="510" y="212" font-size="24">Hostal Atalaya</text></a>
+  <a href="https://maps.app.goo.gl/vEZ2zx3KZ6efb8b17" target="_blank" rel="noopener"><circle class="pt" cx="462" cy="186" r="10" fill="#7d2e35" stroke="#fff" stroke-width="3"/><circle cx="496" cy="234" r="6" fill="#7d2e35"/><text x="510" y="242" font-size="24">Apartamentos</text></a>
+  <a href="https://maps.app.goo.gl/kAu5ssdGcfV4EFs97" target="_blank" rel="noopener"><circle class="pt" cx="338" cy="262" r="11" fill="#5f7d58" stroke="#fff" stroke-width="3"/><text x="40" y="250" class="big">El Campillo</text><text x="40" y="280" font-size="20">Finca La Cerezuela</text></a>
+  <g transform="translate(40 340)" stroke="#262826" fill="none" stroke-width="1.3"><path d="M0 24L10 0L20 24"/><path d="M10 0V-6"/><text x="5" y="-10" font-size="13" stroke="none" fill="#262826">N</text></g>
+ </svg>
+</div>
+ <p class="mapnote">Dibujo orientativo, no a escala. Toca un punto para abrir su ubicación.</p>
+ <div class="trips">
+  <div class="trip" data-rv><h3>En tren</h3><p>AVE de Madrid a Sevilla-Santa Justa (unas 2 h 30) o tren hasta Huelva, y desde allí alrededor de 1 h en coche. Lo más cómodo es alquilar coche en Sevilla o compartirlo.</p></div>
+  <div class="trip" data-rv><h3>En coche</h3><p>Desde Madrid son unas 6 h, y desde Sevilla o Huelva, alrededor de 1 h. Si os sobra una plaza, decídnoslo y os juntamos con quien la necesite.</p></div>
+  <div class="trip" data-rv><h3>En avión</h3><p>El aeropuerto más cercano es el de Sevilla, a algo más de 1 h en coche.</p></div>
+ </div>
+</div></section>
+
+<section class="band tint" id="alojamiento"><div class="wrap">
+ <h2 data-rv>Alojamiento</h2>
+ <p class="lead">Si venís de fuera, hay apartamentos y un hostal a pocos minutos de la finca. Las plazas son limitadas: indicadlo al confirmar y nos encargamos de reservar.</p>
+ <details class="fold" id="fold">
+  <summary>¿Necesitáis alojamiento? Ver opciones y precios</summary>
+ <div class="stay">
+  <div class="card" data-rv>
+   <h3>Apartamentos</h3>
+   <p class="note">Alquiler del apartamento completo, viernes y sábado</p>
+   <div class="price">280 €<small>las 2 noches</small></div>
+   <ul class="rows">
+    <li><span>2 hab., salón, cocina y 1 baño</span><b>3 aptos.</b></li>
+    <li><span>2 hab., salón, cocina y 2 baños</span><b>4 aptos.</b></li>
+   </ul>
+   <p class="fine">En 2 de los apartamentos una de las habitaciones es triple.</p>
+   <a class="map in" href="https://maps.app.goo.gl/vEZ2zx3KZ6efb8b17" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>C/ 4 de Febrero · Cómo llegar</a>
+  </div>
+  <div class="card" data-rv>
+   <h3>Hostal</h3>
+   <p class="note">Precio por habitación y noche</p>
+   <div class="price">desde 70 €<small>la noche</small></div>
+   <ul class="rows">
+    <li><span>Habitación doble</span><b>70 € / noche</b></li>
+    <li><span>Habitación triple</span><b>80 € / noche</b></li>
+   </ul>
+   <p class="fine">Las 2 noches del finde: 140 € la doble y 160 € la triple.</p>
+   <a class="map in" href="https://maps.app.goo.gl/8P82oadYXufcFNZD9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Av. de la Esquila, 13 · Cómo llegar</a>
+  </div>
+ </div>
+ </details>
+</div></section>
+
+<section class="band" id="confirmar"><div class="wrap">
+ <h2 data-rv>¿Venís?</h2>
+ <p class="lead">Contadnos si venís para poder organizarlo todo. Solo os lleva un minuto.</p>
+ <form id="f" name="confirmaciones" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value="confirmaciones">
+  <p hidden><label>No rellenar <input name="bot-field"></label></p>
+  <div class="full"><label for="nombre">Nombre(s)</label><input type="text" id="nombre" name="nombre" placeholder="Por ejemplo: Lucía y Pablo" autocomplete="name" required></div>
+  <fieldset class="full"><legend>¿Contamos con vosotros?</legend><div class="seg">
+   <label><input type="radio" name="asistencia" value="Sí" checked>Sí, allí estaremos</label>
+   <label><input type="radio" name="asistencia" value="No">No podemos ir</label>
+  </div></fieldset>
+  <div><label for="num">Número de personas</label><input type="number" id="num" name="personas" min="1" max="10" value="2" inputmode="numeric"></div>
+  <fieldset><legend>Barbacoa del viernes</legend><div class="seg">
+   <label><input type="radio" name="barbacoa" value="Sí" checked>Sí</label>
+   <label><input type="radio" name="barbacoa" value="No">No</label>
+  </div></fieldset>
+  <fieldset class="full" id="needF"><legend>¿Necesitáis alojamiento?</legend><div class="seg">
+   <label><input type="radio" name="necesita_alojamiento" value="No" checked>No</label>
+   <label><input type="radio" name="necesita_alojamiento" value="Sí">Sí, venimos de fuera</label>
+  </div></fieldset>
+  <div class="full" id="alojF" hidden><label for="aloj">¿Qué preferís?</label>
+   <select id="aloj" name="alojamiento">
+    <option>Apartamento (280 € las 2 noches)</option>
+    <option>Hostal, habitación doble (70 €/noche)</option>
+    <option>Hostal, habitación triple (80 €/noche)</option>
+   </select></div>
+  <div class="full"><label for="notas">Alergias, peques o lo que queráis contarnos</label><textarea id="notas" name="notas" placeholder="Opcional"></textarea></div>
+  <div class="full acts">
+   <button class="btn main" type="submit" id="send">Enviar confirmación</button>
+   <span id="msg" role="status"></span>
+  </div>
+ </form>
+ <div class="thanks" id="thanks" hidden>
+  <h3 id="thx-t">¡Recibido, gracias!</h3>
+  <p id="thx-p">Ya tenemos vuestra respuesta. Si queréis, también podéis escribirnos por WhatsApp.</p>
+  <div class="acts">
+   <a class="btn ghost" id="waA" href="https://wa.me/34635314501" target="_blank" rel="noopener">WhatsApp a Álvaro</a>
+   <a class="btn ghost" id="waD" href="https://wa.me/34616345453" target="_blank" rel="noopener">WhatsApp a Dani</a>
+   <button class="btn ghost" type="button" id="again">Cambiar respuesta</button>
+  </div>
+ </div>
+</div></section>
+
+<footer class="band">
+ <p class="names">Á &amp; D</p>
+ <p>18 · 06 · 2027<br>Gracias por formar parte de nuestra historia.</p>
+ <p class="credit">Música: «Acoustic Guitar» de AtlasAudio (Pixabay).</p>
+</footer>
+
+<script>
+{
+const target=new Date(2027,5,18,12,0,0);
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{let d=Math.max(0,target-new Date());const days=Math.floor(d/864e5);d-=days*864e5;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);
+document.getElementById('cd').textContent=days;document.getElementById('ch').textContent=pad(h);document.getElementById('cm').textContent=pad(m)};
+tick();setInterval(tick,30000);
+
+const f=document.getElementById('f'),msg=document.getElementById('msg'),thanks=document.getElementById('thanks'),send=document.getElementById('send');
+const val=n=>(f.querySelector('input[name='+n+']:checked')||{}).value||'';
+const yes=()=>val('asistencia')==='Sí';
+const build=()=>{
+ const nombre=document.getElementById('nombre').value.trim()||'(sin nombre)';
+ let t='💍 Boda Álvaro y Dani\n\nDe: '+nombre+'\n'+(yes()?'¡Sí, allí estaremos!':'Por desgracia no podemos ir');
+ if(yes()){t+='\nPersonas: '+(document.getElementById('num').value||'1')+'\nBarbacoa del viernes: '+val('barbacoa').toLowerCase()+'\nAlojamiento: '+(val('necesita_alojamiento')==='Sí'?document.getElementById('aloj').value:'no necesitamos')}
+ const n=document.getElementById('notas').value.trim();if(n)t+='\nNotas: '+n;
+ return t};
+const sync=()=>{const y=yes();const need=val('necesita_alojamiento')==='Sí';document.getElementById('alojF').hidden=!(y&&need);for(const r of f.querySelectorAll('input[name=necesita_alojamiento]'))r.disabled=!y;
+ for(const id of ['num','aloj'])document.getElementById(id).disabled=!y;
+ for(const r of f.querySelectorAll('input[name=barbacoa]'))r.disabled=!y};
+f.addEventListener('change',sync);sync();
+f.addEventListener('submit',async e=>{
+ e.preventDefault();msg.className='';
+ if(!document.getElementById('nombre').value.trim()){msg.className='err';msg.textContent='Poned vuestro nombre, por favor.';document.getElementById('nombre').focus();return}
+ send.disabled=true;msg.textContent='Enviando…';
+ 
+ 
+ try{
+  const d=new URLSearchParams(new FormData(f));
+  if(!yes()){d.set('personas','0');d.set('barbacoa','No');d.set('alojamiento','—')}
+  else if(val('necesita_alojamiento')!=='Sí')d.set('alojamiento','No necesitamos');
+  d.delete('necesita_alojamiento');
+  await fetch('https://bodadanialvaro.netlify.app/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()});
+  const t=encodeURIComponent(build());
+  document.getElementById('waA').href='https://wa.me/34635314501?text='+t;
+  document.getElementById('waD').href='https://wa.me/34616345453?text='+t;
+  document.getElementById('thx-t').textContent=yes()?'¡Recibido, gracias!':'Gracias por avisarnos';
+  document.getElementById('thx-p').textContent=yes()?'Ya tenemos vuestra respuesta. ¡Qué ganas de veros! Si queréis, también podéis escribirnos por WhatsApp.':'Os echaremos de menos. Si queréis, también podéis escribirnos por WhatsApp.';
+  f.hidden=true;thanks.hidden=false;if(yes())confetti();msg.textContent='';thanks.scrollIntoView({block:'center'});
+ }catch(err){msg.className='err';msg.textContent='No se ha podido enviar. Probad de nuevo o escribidnos por WhatsApp: Álvaro 635 314 501 · Dani 616 345 453.'}
+ send.disabled=false});
+
+const env=document.getElementById('env'),mus=document.getElementById('mus');
+document.body.classList.add('locked');
+for(const el of document.querySelectorAll('[data-rv]'))el.classList.add('rv');
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+for(const el of document.querySelectorAll('.rv'))io.observe(el);
+/* música: pieza original (guitarra acústica y piano) */
+const au=new Audio('musica.mp3?v=3');au.loop=true;au.preload='auto';au.volume=.7;let playing=false;
+const play=()=>{const pr=au.play();if(pr&&pr.then)pr.then(()=>{playing=true;mus.classList.remove('off')}).catch(()=>{});else{playing=true;mus.classList.remove('off')}};
+const stop=()=>{au.pause();playing=false;mus.classList.add('off')};
+mus.addEventListener('click',()=>playing?stop():play());
+const open=()=>{if(env.classList.contains('open'))return;env.classList.add('open');play();
+ setTimeout(()=>{env.classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('go');mus.hidden=false},1900)};
+env.addEventListener('click',open);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+/* confeti de hojas y pétalos */
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');
+function confetti(){const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio;const cols=['#5f7d58','#a7c49f','#e8d9c4','#ffffff','#7d2e35'];
+ const ps=Array.from({length:140},()=>({x:Math.random()*W,y:-Math.random()*H*.6,r:(6+Math.random()*9)*devicePixelRatio,c:cols[Math.random()*cols.length|0],vy:(1.6+Math.random()*2.4)*devicePixelRatio,vx:(Math.random()-.5)*1.2*devicePixelRatio,a:Math.random()*6,va:(Math.random()-.5)*.12,w:Math.random()*6}));
+ let t=0;const step=()=>{cx.clearRect(0,0,W,H);t++;for(const p of ps){p.y+=p.vy;p.x+=p.vx+Math.sin((t+p.w*20)/22)*.9*devicePixelRatio;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.strokeStyle='rgba(0,0,0,.08)';cx.beginPath();cx.ellipse(0,0,p.r*.42,p.r,0,0,7);cx.fill();cx.stroke();cx.restore()}
+ if(t<260)requestAnimationFrame(step);else cx.clearRect(0,0,W,H)};step()}
+
+const line=document.getElementById('line'),train=document.getElementById('train');
+const moveTrain=()=>{const r=line.getBoundingClientRect(),h=innerHeight;const prog=Math.min(1,Math.max(0,(h*.65-r.top)/(r.height)));train.style.transform='translateY('+(prog*(r.height-48))+'px)'};
+addEventListener('scroll',moveTrain,{passive:true});addEventListener('resize',moveTrain);moveTrain();
+for(const a of document.querySelectorAll('a[href="#alojamiento"]'))a.addEventListener('click',()=>{document.getElementById('fold').open=true});
+document.getElementById('again').addEventListener('click',()=>{thanks.hidden=true;f.hidden=false});
+}
+</script>
+</body>
+</html>
