@@ -183,8 +183,12 @@ body.locked{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hand text{fill-opacity:1;stroke-width:0;animation:none!important}.sprig{transform:none;opacity:.7}}
 .credit{font-size:13px;opacity:.75;max-width:40em;margin:18px auto 0}
 .counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
-.civil{font-style:italic;margin:0 0 12px!important;padding-bottom:12px;border-bottom:1px dashed var(--line)}
 .hr{color:var(--sage);font-weight:600;margin-right:6px;white-space:nowrap}
+.day.fri{grid-template-columns:minmax(0,10em) minmax(0,1fr)}
+.subs{display:grid;gap:22px}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:start}
+.sub+.sub{padding-top:22px;border-top:1px dashed var(--line)}
+@media(max-width:720px){.day.fri{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -253,10 +257,12 @@ body.locked{overflow:hidden}
  <h2 data-rv>El plan del fin de semana</h2>
  <p class="lead">Dos días para celebrarlo a lo grande. Los horarios irán aquí en cuanto los tengamos cerrados.</p>
  <div class="days">
-  <article class="day" data-rv>
+  <article class="day fri" data-rv>
    <div class="when">Viernes<small>18 de junio</small></div>
-   <div><p class="civil">Por la mañana nos casamos en el Juzgado de Coslada, en familia, y después ponemos rumbo a la finca.</p><h3><span class="hr">20:00</span> Barbacoa en Finca La Cerezuela</h3><p>Para reencontrarnos, brindar e ir entonando el cuerpo. Venid con hambre y con ganas.</p><p>El Campillo, Huelva</p><a class="map" href="https://maps.app.goo.gl/kAu5ssdGcfV4EFs97" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Cómo llegar</a></div>
-   <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M18 40h48c0 14-10 22-24 22S18 54 18 40Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 40h56M30 62l-8 16M54 62l8 16M42 62v16" stroke="currentColor" stroke-width="1.4"/><path d="M32 32c-4-5 4-8 0-14M42 32c-4-5 4-8 0-14M52 32c-4-5 4-8 0-14" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+   <div class="subs">
+    <div class="sub"><div><h3>Nos casamos</h3><p>Por la mañana, en el Juzgado de Coslada y en familia. Después ponemos rumbo a la finca.</p></div><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="33" cy="46" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="51" cy="46" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M28 24l5-7 5 7-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    <div class="sub"><div><h3><span class="hr">20:00</span> Barbacoa en Finca La Cerezuela</h3><p>Para reencontrarnos, brindar e ir entonando el cuerpo. Venid con hambre y con ganas.</p><p>El Campillo, Huelva</p><a class="map" href="https://maps.app.goo.gl/kAu5ssdGcfV4EFs97" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Cómo llegar</a></div><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M18 40h48c0 14-10 22-24 22S18 54 18 40Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 40h56M30 62l-8 16M54 62l8 16M42 62v16" stroke="currentColor" stroke-width="1.4"/><path d="M32 32c-4-5 4-8 0-14M42 32c-4-5 4-8 0-14M52 32c-4-5 4-8 0-14" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></div>
+   </div>
   </article>
   <article class="day" data-rv>
    <div class="when">Sábado<small>19 de junio</small></div>
