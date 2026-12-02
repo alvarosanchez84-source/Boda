@@ -182,6 +182,7 @@ body.locked{overflow:hidden}
 .demo{background:#262826;color:#fff;text-align:center;font-size:14px;padding:8px 16px}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hand text{fill-opacity:1;stroke-width:0;animation:none!important}.sprig{transform:none;opacity:.7}}
 .credit{font-size:13px;opacity:.75;max-width:40em;margin:18px auto 0}
+.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
 </style>
 </head>
 <body>
@@ -343,7 +344,8 @@ body.locked{overflow:hidden}
    <label><input type="radio" name="asistencia" value="Sí" checked>Sí, allí estaremos</label>
    <label><input type="radio" name="asistencia" value="No">No podemos ir</label>
   </div></fieldset>
-  <div><label for="num">Número de personas</label><input type="number" id="num" name="personas" min="1" max="10" value="2" inputmode="numeric"></div>
+  <div class="full counts"><div><label for="ad">Adultos</label><input type="number" id="ad" min="0" max="12" value="2" inputmode="numeric"></div><div><label for="ni">Niños</label><input type="number" id="ni" min="0" max="12" value="0" inputmode="numeric"></div><input type="hidden" id="num" name="personas" value="2"></div>
+  <div class="full" id="edadF" hidden><label for="edades">Edades de los niños</label><input type="text" id="edades" placeholder="Por ejemplo: 3 y 7 años"></div>
   <fieldset><legend>Barbacoa del viernes</legend><div class="seg">
    <label><input type="radio" name="barbacoa" value="Sí" checked>Sí</label>
    <label><input type="radio" name="barbacoa" value="No">No</label>
@@ -358,7 +360,7 @@ body.locked{overflow:hidden}
     <option>Hostal, habitación doble (70 €/noche)</option>
     <option>Hostal, habitación triple (80 €/noche)</option>
    </select></div>
-  <div class="full"><label for="notas">Alergias, peques o lo que queráis contarnos</label><textarea id="notas" name="notas" placeholder="Opcional"></textarea></div>
+  <div class="full"><label for="notas">Alergias, intolerancias o lo que queráis contarnos</label><textarea id="notas" name="notas" placeholder="Opcional"></textarea></div>
   <div class="full acts">
    <button class="btn main" type="submit" id="send">Enviar confirmación</button>
    <span id="msg" role="status"></span>
@@ -392,18 +394,21 @@ tick();setInterval(tick,30000);
 const f=document.getElementById('f'),msg=document.getElementById('msg'),thanks=document.getElementById('thanks'),send=document.getElementById('send');
 const val=n=>(f.querySelector('input[name='+n+']:checked')||{}).value||'';
 const yes=()=>val('asistencia')==='Sí';
+const nv=id=>Math.max(0,parseInt(document.getElementById(id).value,10)||0);
+const who=()=>{const a=nv('ad'),n=nv('ni');let s=(a+n)+' ('+a+' adulto'+(a===1?'':'s');if(n)s+=', '+n+' niño'+(n===1?'':'s');s+=')';const e=document.getElementById('edades').value.trim();if(n&&e)s+=' · edades: '+e;return s};
 const build=()=>{
  const nombre=document.getElementById('nombre').value.trim()||'(sin nombre)';
  let t='💍 Boda Álvaro y Dani\n\nDe: '+nombre+'\n'+(yes()?'¡Sí, allí estaremos!':'Por desgracia no podemos ir');
- if(yes()){t+='\nPersonas: '+(document.getElementById('num').value||'1')+'\nBarbacoa del viernes: '+val('barbacoa').toLowerCase()+'\nAlojamiento: '+(val('necesita_alojamiento')==='Sí'?document.getElementById('aloj').value:'no necesitamos')}
+ if(yes()){t+='\nPersonas: '+who()+'\nBarbacoa del viernes: '+val('barbacoa').toLowerCase()+'\nAlojamiento: '+(val('necesita_alojamiento')==='Sí'?document.getElementById('aloj').value:'no necesitamos')}
  const n=document.getElementById('notas').value.trim();if(n)t+='\nNotas: '+n;
  return t};
 const sync=()=>{const y=yes();const need=val('necesita_alojamiento')==='Sí';document.getElementById('alojF').hidden=!(y&&need);for(const r of f.querySelectorAll('input[name=necesita_alojamiento]'))r.disabled=!y;
- for(const id of ['num','aloj'])document.getElementById(id).disabled=!y;
+ for(const id of ['ad','ni','edades','aloj'])document.getElementById(id).disabled=!y;document.getElementById('edadF').hidden=!(y&&nv('ni')>0);document.getElementById('num').value=who();
  for(const r of f.querySelectorAll('input[name=barbacoa]'))r.disabled=!y};
-f.addEventListener('change',sync);sync();
+f.addEventListener('change',sync);f.addEventListener('input',sync);sync();
 f.addEventListener('submit',async e=>{
  e.preventDefault();msg.className='';
+ sync();if(yes()&&nv('ad')+nv('ni')<1){msg.className='err';msg.textContent='Indicad al menos una persona.';return}
  if(!document.getElementById('nombre').value.trim()){msg.className='err';msg.textContent='Poned vuestro nombre, por favor.';document.getElementById('nombre').focus();return}
  send.disabled=true;msg.textContent='Enviando…';
  
