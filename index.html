@@ -349,6 +349,7 @@ body.locked{overflow:hidden}
  <form id="f" name="confirmaciones" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
   <input type="hidden" name="form-name" value="confirmaciones">
   <p hidden><label>No rellenar <input name="bot-field"></label></p>
+  <p class="full" id="invHello" style="margin:0;font-weight:500;font-size:1.05em" hidden></p>
   <div class="full"><label for="nombre">Nombre(s)</label><input type="text" id="nombre" name="nombre" placeholder="Por ejemplo: Lucía y Pablo" autocomplete="name" required></div>
   <fieldset class="full"><legend>¿Contamos con vosotros?</legend><div class="seg">
    <label><input type="radio" name="asistencia" value="Sí" checked>Sí, allí estaremos</label>
@@ -416,6 +417,14 @@ const sync=()=>{const y=yes();const need=val('necesita_alojamiento')==='Sí';doc
  for(const id of ['ad','ni','edades','aloj'])document.getElementById(id).disabled=!y;document.getElementById('edadF').hidden=!(y&&nv('ni')>0);document.getElementById('num').value=who();
  for(const r of f.querySelectorAll('input[name=barbacoa]'))r.disabled=!y};
 f.addEventListener('change',sync);f.addEventListener('input',sync);sync();
+/* invitación personal: ?inv=codigo */
+const API='https://script.google.com/macros/s/AKfycbxcUPp9DBd3DqdnyJIPKHuo4GxjMXx9o_zXxfP04NHhw0VWBJpB7vOLNCroILrI2r4j/exec';
+let invOk='';
+{let c='';try{c=(new URLSearchParams(location.search).get('inv')||localStorage.getItem('boda.inv')||'').trim().toLowerCase()}catch(e){}
+ if(c)fetch(API+'?action=invite&code='+encodeURIComponent(c)).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;invOk=c;try{localStorage.setItem('boda.inv',c)}catch(e){}
+  const h=document.getElementById('invHello');h.textContent='¡Hola, '+j.name+'! Esta invitación es para vosotros.';h.hidden=false;
+  const n=document.getElementById('nombre');if(!n.value.trim())n.value=j.name;
+  if(j.people>0)document.getElementById('ad').value=j.people;sync()}).catch(()=>{})}
 f.addEventListener('submit',async e=>{
  e.preventDefault();msg.className='';
  sync();if(yes()&&nv('ad')+nv('ni')<1){msg.className='err';msg.textContent='Indicad al menos una persona.';return}
@@ -424,11 +433,9 @@ f.addEventListener('submit',async e=>{
  
  
  try{
-  const d=new URLSearchParams(new FormData(f));
-  if(!yes()){d.set('personas','0');d.set('barbacoa','No');d.set('alojamiento','—')}
-  else if(val('necesita_alojamiento')!=='Sí')d.set('alojamiento','No necesitamos');
-  d.delete('necesita_alojamiento');
-  await fetch('https://bodadanialvaro.netlify.app/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()});
+  const body={action:'rsvp',code:invOk,nombre:document.getElementById('nombre').value.trim(),asistencia:yes()?'Sí':'No',adultos:nv('ad'),ninos:nv('ni'),edades:document.getElementById('edades').value.trim(),barbacoa:val('barbacoa'),alojamiento:val('necesita_alojamiento')==='Sí'?document.getElementById('aloj').value:'No necesitamos',notas:document.getElementById('notas').value.trim()};
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'error');
   const t=encodeURIComponent(build());
   document.getElementById('waA').href='https://wa.me/34635314501?text='+t;
   document.getElementById('waD').href='https://wa.me/34616345453?text='+t;
