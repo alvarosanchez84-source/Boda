@@ -738,8 +738,8 @@ setInterval(() => { if (document.visibilityState === 'visible') loadItems(); }, 
 setInterval(pump, 30000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { loadItems(); pump(); } });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
-let swReloaded = false;
-if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || $('#queue').children.length) return; swReloaded = true; location.reload(); });
+let swReloaded = false; const hadSW = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || !hadSW || $('#queue').children.length) return; swReloaded = true; location.reload(); });
 </script>
 </body>
 </html>
