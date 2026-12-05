@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Álvaro y Dani · Fotos</title>
+<meta name="description" content="Sube tus fotos y vídeos de la boda de Álvaro y Dani">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Álvaro y Dani">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f2f4ef; --paper:#ffffff; --ink:#262826; --muted:#5d625d;
+    --olive:#262826; --olive-2:#5f7d58; --terra:#7d2e35; --terra-2:#62222a;
+    --line:#dfe4d8; --ok:#5f7d58; --warn:#b07a1f;
+    --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+    --serif:Jost, system-ui, sans-serif; --script:"Great Vibes", cursive;
+    --sans:Jost, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .hidden{display:none!important}
+
+  /* Cabecera */
+  header{background:#fff;color:var(--ink);text-align:center;position:relative;padding:calc(10px + var(--safe-t)) 16px 18px;border-bottom:1px solid var(--line)}
+  .hero{display:block;width:min(60%,270px);height:auto;margin:0 auto;aspect-ratio:768/450;object-fit:cover;opacity:.75;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 42%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 42%,#000 55%,transparent 100%)}
+  header h1{font-family:var(--script);font-weight:400;font-size:46px;margin:-22px 0 0;line-height:1.1;user-select:none;position:relative}
+  header .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  #count{margin-top:8px;font-size:13px;color:var(--olive-2);font-weight:500}
+  .hdr-btn{position:absolute;top:calc(12px + var(--safe-t));width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2}
+  .hdr-btn svg{width:20px;height:20px;stroke:var(--ink)}
+  #btnShow{right:12px} #btnMe{left:12px}
+
+  /* Avisos */
+  .banner{margin:12px 16px 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:center}
+  .banner.install{background:#fff;border:1px solid var(--line)}
+  .banner.install b{font-weight:600}
+  .banner.install .grow{flex:1}
+  .banner.demo{background:#fbf0d9;color:#6b4a0e}
+  .banner.offline{background:#efe6da;color:#5b4a35}
+  .pill{background:var(--terra);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+  .x{color:var(--muted);font-size:20px;padding:0 4px}
+
+  /* Subida */
+  .upload{margin:16px;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+  .upload h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:0 0 4px}
+  .upload p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
+  .chip[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
+  .note{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;background:#fff;margin-bottom:14px}
+  .toggle{display:flex;align-items:center;gap:12px;margin:-2px 0 14px;font-size:14px;cursor:pointer}
+  .toggle input{appearance:none;width:42px;height:24px;border-radius:12px;background:#d9d0c2;position:relative;flex:none;cursor:pointer;transition:background .2s;margin:0}
+  .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .toggle input:checked{background:var(--olive-2)}
+  .toggle input:checked::after{left:21px}
+  .toggle small{display:block;color:var(--muted);font-size:12px}
+  .big{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--terra);color:#fff;border-radius:14px;padding:16px;font-weight:600;font-size:17px;box-shadow:0 6px 18px rgba(181,101,74,.28)}
+  .big:active{background:var(--terra-2);transform:translateY(1px)}
+  .big svg{width:22px;height:22px;stroke:#fff}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ghost{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center;justify-content:center}
+  .ghost svg{width:18px;height:18px;stroke:var(--olive)}
+
+  /* Cola de subida */
+  #queue{margin:0 16px}
+  .qitem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+  .qthumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#eee;flex:none}
+  .qinfo{flex:1;min-width:0}
+  .qname{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar{height:5px;background:#eee6da;border-radius:3px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--olive-2);transition:width .2s}
+  .qstate{font-size:12px;color:var(--muted);margin-top:4px}
+  .qstate.err{color:var(--terra-2)}
+
+  /* Galería */
+  .gal-head{display:flex;align-items:center;justify-content:space-between;margin:22px 16px 10px}
+  .gal-head h2{font-family:var(--script);font-weight:400;font-size:40px;margin:0}
+  .filters{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 3px calc(90px + var(--safe-b))}
+  @media(min-width:700px){#grid{grid-template-columns:repeat(5,1fr);padding:0 16px 40px;gap:6px}}
+  .tile{position:relative;aspect-ratio:1;padding:0;width:100%;background:#e9e1d4;overflow:hidden;border-radius:4px}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}
+  .tile img.loaded{opacity:1}
+  .tile .vid{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);border-radius:6px;padding:2px 6px;color:#fff;font-size:11px}
+  .tile .mine{position:absolute;left:6px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 2px #fff}
+  .empty{text-align:center;color:var(--muted);padding:40px 24px;font-size:15px;grid-column:1/-1}
+  .empty .serif{font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:6px}
+
+  /* Botón flotante */
+  #fab{position:fixed;right:18px;bottom:calc(18px + var(--safe-b));width:60px;height:60px;border-radius:50%;background:var(--terra);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:20;transform:scale(0);transition:transform .2s}
+  #fab.on{transform:scale(1)}
+  #fab svg{width:28px;height:28px;stroke:#fff}
+
+  /* Modales */
+  .overlay{position:fixed;inset:0;background:rgba(20,22,18,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:var(--paper);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:24px 22px calc(24px + var(--safe-b))}
+  @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}}
+  .sheet h3{font-family:var(--serif);font-size:26px;font-weight:500;margin:0 0 6px}
+  .sheet p{color:var(--muted);margin:0 0 16px;line-height:1.45;font-size:15px}
+  .sheet input{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:17px;margin-bottom:14px;background:#fff}
+  .steps{margin:0 0 18px;padding:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;gap:12px;align-items:center;margin-bottom:12px;font-size:15px}
+  .steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+  .steps svg{width:20px;height:20px;vertical-align:-4px;stroke:#1a73e8}
+
+  /* Visor */
+  #viewer{position:fixed;inset:0;background:#0d0e0c;z-index:60;display:flex;flex-direction:column}
+  #viewer .stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;touch-action:pan-y}
+  #viewer img{max-width:100%;max-height:100%;object-fit:contain}
+  #viewer iframe{width:100%;height:100%;border:0}
+  #viewer .top,#viewer .bottom{color:#eee;padding:12px 16px;display:flex;align-items:center;gap:12px}
+  #viewer .top{padding-top:calc(12px + var(--safe-t))}
+  #viewer .bottom{padding-bottom:calc(14px + var(--safe-b));justify-content:space-between}
+  #viewer .who{flex:1;min-width:0}
+  #viewer .who b{display:block;font-weight:600}
+  #viewer .who small{opacity:.65;font-size:13px}
+  #viewer .cap{font-family:var(--sans);font-style:italic;font-size:17px;padding:0 18px 4px;color:#eee;text-align:center}
+  .vbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+  .vbtn svg{width:21px;height:21px;stroke:#fff}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:none;place-items:center}
+  .nav svg{width:22px;height:22px;stroke:#fff}
+  @media(hover:hover){.nav{display:grid}}
+  .nav.prev{left:12px}.nav.next{right:12px}
+
+  /* Proyector */
+  #show{position:fixed;inset:0;background:#000;z-index:70;color:#fff;cursor:none}
+  #show img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.2s}
+  #show img.on{opacity:1}
+  #show .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 40px 34px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-family:var(--sans);font-style:italic;font-size:clamp(20px,3vw,38px)}
+  #show .cap small{display:block;font-family:var(--sans);font-size:clamp(12px,1.2vw,16px);opacity:.75;margin-top:4px}
+  #show .brand{position:absolute;top:24px;right:30px;font-family:var(--script);font-size:clamp(28px,3vw,44px);opacity:.8;text-align:right}
+  #show .brand small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
+  #show .close{position:absolute;top:18px;left:18px;cursor:pointer}
+
+  .toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:80;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="hdr-btn" id="btnMe" aria-label="Cambiar nombre">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+  </button>
+  <button class="hdr-btn" id="btnShow" aria-label="Modo proyector">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg>
+  </button>
+  <img class="hero" src="banner.jpg" alt="Retrato a lápiz de Álvaro y Dani" width="768" height="450">
+  <h1 id="title">Álvaro y Dani</h1>
+  <div class="kicker">18 y 19 de junio de 2027</div>
+  <div id="count"></div>
+</header>
+
+<div id="bannerDemo" class="banner demo hidden">Modo demostración: las fotos solo se guardan en este móvil. Falta pegar la URL del servidor (ver README).</div>
+<div id="bannerOffline" class="banner offline hidden">Sin conexión. Puedes seguir eligiendo fotos: se subirán solas cuando vuelva la cobertura.</div>
+<div id="bannerInstall" class="banner install hidden">
+  <div class="grow"><b>Instala la app</b><br><span style="color:var(--muted)">Para tenerla a mano durante el finde.</span></div>
+  <button class="pill" id="btnInstall">Instalar</button>
+  <button class="x" id="btnInstallX" aria-label="Cerrar">×</button>
+</div>
+
+<section class="upload" id="uploadBox">
+  <h2 id="hello">¡Hola!</h2>
+  <p>Sube tantas fotos y vídeos como quieras.</p>
+  <div class="label">¿De qué momento son?</div>
+  <div class="chips" id="moments"></div>
+  <input class="note" id="note" maxlength="140" placeholder="Una dedicatoria o pie de foto (opcional)">
+  <label class="toggle"><input type="checkbox" id="compress"><span>Subida rápida<small id="compressHint">Fotos optimizadas: suben antes y gastan menos datos</small></span></label>
+  <button class="big" id="btnUpload">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+    Elegir fotos y vídeos
+  </button>
+  <div class="row2">
+    <button class="ghost" id="btnCamera">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      Hacer foto
+    </button>
+    <button class="ghost" id="btnVideo">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>
+      Grabar vídeo
+    </button>
+  </div>
+  <input type="file" id="filePick" accept="image/*,video/*" multiple hidden>
+  <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fileVid" accept="video/*" capture="environment" hidden>
+</section>
+<div id="queue"></div>
+
+<div class="gal-head"><h2>Galería</h2>
+  <button class="ghost" id="btnAll" style="padding:10px 14px">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+    Descargar todo
+  </button>
+</div>
+<div class="filters" id="filters"></div>
+<div id="grid"></div>
+
+<button id="fab" aria-label="Subir fotos">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<!-- Nombre -->
+<div class="overlay hidden" id="nameModal">
+  <div class="sheet">
+    <h3>¡Bienvenido!</h3>
+    <p>Gracias por compartir este finde con nosotros. Dinos tu nombre para que sepamos de quién es cada foto.</p>
+    <input id="nameInput" maxlength="40" autocomplete="given-name" placeholder="Tu nombre">
+    <button class="big" id="nameSave">Entrar al álbum</button>
+  </div>
+</div>
+
+<!-- Instrucciones iPhone -->
+<div class="overlay hidden" id="iosModal">
+  <div class="sheet">
+    <h3>Instálala en tu iPhone</h3>
+    <p>Abre esta página en Safari y:</p>
+    <ol class="steps">
+      <li><span>Pulsa <b>Compartir</b> <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> en la barra de abajo</span></li>
+      <li><span>Elige <b>Añadir a pantalla de inicio</b></span></li>
+      <li><span>Pulsa <b>Añadir</b>. ¡Listo!</span></li>
+    </ol>
+    <button class="big" id="iosOk">Entendido</button>
+  </div>
+</div>
+
+<!-- Diálogo -->
+<div class="overlay hidden" id="dlg" style="z-index:90">
+  <div class="sheet">
+    <h3 id="dlgTitle"></h3>
+    <p id="dlgText"></p>
+    <input id="dlgInput" class="hidden" inputmode="numeric" autocomplete="off">
+    <div class="row2" style="margin-top:0"><button class="ghost" id="dlgNo">Cancelar</button><button class="big" id="dlgYes" style="padding:12px"></button></div>
+  </div>
+</div>
+
+<!-- Visor -->
+<div id="viewer" class="hidden">
+  <div class="top">
+    <div class="who"><b id="vWho"></b><small id="vWhen"></small></div>
+    <button class="vbtn" id="vClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="stage" id="vStage">
+    <button class="nav prev" id="vPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nav next" id="vNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="cap" id="vCap"></div>
+  <div class="bottom">
+    <button class="vbtn" id="vDel" aria-label="Borrar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+    <span id="vPos" style="opacity:.6;font-size:13px"></span>
+    <a class="vbtn" id="vDown" aria-label="Descargar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6"/><path d="M4 20h16"/></svg></a>
+  </div>
+</div>
+
+<!-- Proyector -->
+<div id="show" class="hidden">
+  <button class="vbtn close" id="showClose" aria-label="Salir"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="brand">Álvaro y Dani<small>Sube tus fotos con la app</small></div>
+  <img id="showA" alt=""><img id="showB" alt="">
+  <div class="cap"><span id="showCap"></span><small id="showWho"></small></div>
+</div>
+
+<script>
+/* ===================== CONFIGURACIÓN ===================== */
+const CONFIG = {
+  // Pega aquí la URL de tu Apps Script (termina en /exec). Vacía = modo demostración.
+  API_URL: 'https://script.google.com/macros/s/AKfycbxcUPp9DBd3DqdnyJIPKHuo4GxjMXx9o_zXxfP04NHhw0VWBJpB7vOLNCroILrI2r4j/exec',
+  // Momentos del finde. "from"/"to" sirven para preseleccionar el momento según la hora.
+  MOMENTS: [
+    { id: 'Boda',     label: 'Boda',     from: '2027-06-18T00:00', to: '2027-06-18T17:00' },
+    { id: 'Barbacoa', label: 'Barbacoa', from: '2027-06-18T17:00', to: '2027-06-19T10:00' },
+    { id: 'Banquete', label: 'Banquete', from: '2027-06-19T10:00', to: '2027-06-21T00:00' }
+  ],
+  // Subida rápida: reduce las fotos a 2560 px (≈1 MB, sin diferencia visible en móvil ni impresas a 15×20).
+  // Ahorra 3-4 veces el espacio de Drive. Cada invitado puede desactivarla para subir el original.
+  COMPRESS_DEFAULT: true,
+  COMPRESS_MAX_PX: 2560,
+  COMPRESS_QUALITY: 0.86,
+  REFRESH_MS: 30000,
+  SLIDE_MS: 7000
+};
+/* ========================================================= */
+
+const DEMO = !CONFIG.API_URL;
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+const state = {
+  name: LS.get('boda.name', ''),
+  uid: LS.get('boda.uid', '') || (() => { const u = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); LS.set('boda.uid', u); return u; })(),
+  moment: null,
+  filter: 'all',
+  items: [],
+  view: [],
+  vIndex: 0,
+  pin: (() => { try { return sessionStorage.getItem('boda.pin') || ''; } catch (e) { return ''; } })(),
+  demoItems: [],
+  open: true
+};
+
+function toast(msg, ms = 2600) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+
+function ask({ title, text = '', ok = 'Aceptar', input = false }) {
+  return new Promise(res => {
+    $('#dlgTitle').textContent = title; $('#dlgText').textContent = text; $('#dlgYes').textContent = ok;
+    const inp = $('#dlgInput'); inp.value = ''; inp.classList.toggle('hidden', !input); inp.type = input ? 'password' : 'text';
+    $('#dlg').classList.remove('hidden'); if (input) setTimeout(() => inp.focus(), 50);
+    const done = v => { $('#dlg').classList.add('hidden'); $('#dlgYes').onclick = $('#dlgNo').onclick = inp.onkeydown = null; res(v); };
+    $('#dlgYes').onclick = () => done(input ? inp.value : true);
+    $('#dlgNo').onclick = () => done(input ? null : false);
+    inp.onkeydown = e => { if (e.key === 'Enter') done(inp.value); };
+  });
+}
+
+/* ---------- Momentos ---------- */
+function defaultMoment() {
+  const now = Date.now();
+  const m = CONFIG.MOMENTS.find(x => x.from && now >= Date.parse(x.from) && now < Date.parse(x.to));
+  if (m) return m.id;
+  const first = CONFIG.MOMENTS.find(x => x.from);
+  if (first && now < Date.parse(first.from)) return first.id;
+  return CONFIG.MOMENTS[CONFIG.MOMENTS.length - 1].id;
+}
+function renderMoments() {
+  const box = $('#moments'); box.textContent = '';
+  CONFIG.MOMENTS.forEach(m => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = m.label;
+    b.setAttribute('aria-pressed', String(state.moment === m.id));
+    b.onclick = () => { state.moment = m.id; renderMoments(); };
+    box.appendChild(b);
+    if (state.moment === m.id) requestAnimationFrame(() => b.scrollIntoView({ inline: 'center', block: 'nearest' }));
+  });
+}
+function renderFilters() {
+  const box = $('#filters'); box.textContent = '';
+  const opts = [{ id: 'all', label: 'Todas' }, { id: 'mine', label: 'Mis fotos' }]
+    .concat(CONFIG.MOMENTS.filter(m => state.items.some(i => i.m === m.id)).map(m => ({ id: m.id, label: m.label.split(' · ')[0] })));
+  opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = o.label;
+    b.setAttribute('aria-pressed', String(state.filter === o.id));
+    b.onclick = () => { state.filter = o.id; renderFilters(); renderGrid(); };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- URLs de Drive ---------- */
+function thumbUrl(it, w = 500) {
+  if (it.local) return it.local;
+  return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(it.id) + '=w' + w;
+}
+function thumbFallback(it, w = 500) {
+  return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(it.id) + '&sz=w' + w;
+}
+function downloadUrl(it) {
+  if (it.local) return it.local;
+  return 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(it.id);
+}
+const isVideo = it => /^video\//.test(it.mime);
+
+/* ---------- Galería ---------- */
+async function loadItems() {
+  if (DEMO) { state.items = state.demoItems.slice(); renderAll(); return; }
+  try {
+    const r = await fetch(CONFIG.API_URL + '?action=list&_=' + Date.now());
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    state.items = j.items || [];
+    state.open = j.open !== false;
+    if (typeof j.folder === 'string' && j.folder.startsWith('https://')) state.folder = j.folder;
+    renderAll();
+  } catch (e) {
+    if (!state.items.length) renderGrid(true);
+  }
+}
+function renderAll() {
+  const n = state.items.length;
+  const people = new Set(state.items.map(i => i.a)).size;
+  $('#count').textContent = n ? `${n} recuerdo${n === 1 ? '' : 's'} · ${people} persona${people === 1 ? '' : 's'}` : '';
+  $('#uploadBox').classList.toggle('hidden', !state.open);
+  renderFilters(); renderGrid();
+}
+function filtered() {
+  if (state.filter === 'all') return state.items;
+  if (state.filter === 'mine') return state.items.filter(i => i.u === state.uid);
+  return state.items.filter(i => i.m === state.filter);
+}
+function renderGrid(failed) {
+  const grid = $('#grid'); grid.textContent = '';
+  state.view = filtered();
+  if (!state.view.length) {
+    const e = document.createElement('div'); e.className = 'empty';
+    const s = document.createElement('div'); s.className = 'serif';
+    s.textContent = failed ? 'No hemos podido cargar la galería' : (state.filter === 'mine' ? 'Aún no has subido nada' : 'Todavía no hay fotos');
+    const p = document.createElement('div');
+    p.textContent = failed ? 'Revisa tu conexión; lo intentaremos de nuevo en un momento.' : '¡Estrena el álbum con la primera!';
+    e.append(s, p); grid.appendChild(e); return;
+  }
+  state.view.forEach((it, idx) => {
+    const t = document.createElement('button'); t.className = 'tile';
+    const img = document.createElement('img');
+    img.loading = 'lazy'; img.alt = 'Foto de ' + it.a;
+    img.onload = () => img.classList.add('loaded');
+    img.onerror = () => { if (!img.dataset.fb && !it.local) { img.dataset.fb = 1; img.src = thumbFallback(it, 400); } };
+    img.src = thumbUrl(it, 400);
+    t.appendChild(img);
+    if (isVideo(it)) { const v = document.createElement('span'); v.className = 'vid'; v.textContent = '▶ vídeo'; t.appendChild(v); }
+    if (it.u === state.uid) { const d = document.createElement('span'); d.className = 'mine'; t.appendChild(d); }
+    t.onclick = () => openViewer(idx);
+    grid.appendChild(t);
+  });
+}
+
+/* ---------- Descargar todo ---------- */
+$('#btnAll').onclick = async () => {
+  if (!state.folder) { toast(DEMO ? 'Disponible cuando la app esté conectada a Drive' : 'Cargando el álbum, prueba en unos segundos'); return; }
+  const go = await ask({ title: 'Descargar todo el álbum', text: 'Se abrirá la carpeta del álbum en Google Drive. Pulsa los tres puntos ⋮ y elige «Descargar»: te bajará todas las fotos y vídeos en un .zip. Mejor hacerlo con wifi.', ok: 'Abrir carpeta' });
+  if (go) { const a = document.createElement('a'); a.href = state.folder; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+};
+
+/* ---------- Visor ---------- */
+function fmtWhen(t) {
+  return new Date(t).toLocaleString('es-ES', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
+}
+function openViewer(i) { state.vIndex = i; $('#viewer').classList.remove('hidden'); document.body.style.overflow = 'hidden'; drawViewer(); }
+function closeViewer() { $('#viewer').classList.add('hidden'); document.body.style.overflow = ''; $('#vStage').querySelectorAll('img,iframe,video').forEach(n => n.remove()); }
+function drawViewer() {
+  const it = state.view[state.vIndex]; if (!it) return closeViewer();
+  const stage = $('#vStage');
+  stage.querySelectorAll('img,iframe,video').forEach(n => n.remove());
+  let el;
+  if (isVideo(it)) {
+    if (it.local) { el = document.createElement('video'); el.src = it.local; el.controls = true; el.playsInline = true; el.style.maxWidth = '100%'; el.style.maxHeight = '100%'; }
+    else { el = document.createElement('iframe'); el.src = 'https://drive.google.com/file/d/' + encodeURIComponent(it.id) + '/preview'; el.allow = 'autoplay; fullscreen'; }
+  } else {
+    el = document.createElement('img'); el.alt = '';
+    el.onerror = () => { if (!el.dataset.fb && !it.local) { el.dataset.fb = 1; el.src = thumbFallback(it, 1600); } };
+    el.src = thumbUrl(it, 1600);
+  }
+  stage.insertBefore(el, stage.firstChild);
+  $('#vWho').textContent = it.a + (it.m ? ' · ' + (CONFIG.MOMENTS.find(m => m.id === it.m)?.label.split(' · ')[0] || it.m) : '');
+  $('#vWhen').textContent = fmtWhen(it.t);
+  $('#vCap').textContent = it.n ? '“' + it.n + '”' : '';
+  $('#vPos').textContent = (state.vIndex + 1) + ' / ' + state.view.length;
+  $('#vDown').href = downloadUrl(it);
+  $('#vDel').classList.toggle('hidden', !(it.u === state.uid || state.pin));
+}
+function step(d) { const n = state.view.length; state.vIndex = (state.vIndex + d + n) % n; drawViewer(); }
+$('#vClose').onclick = closeViewer;
+$('#vPrev').onclick = () => step(-1);
+$('#vNext').onclick = () => step(1);
+document.addEventListener('keydown', e => {
+  if ($('#viewer').classList.contains('hidden')) return;
+  if (e.key === 'Escape') closeViewer(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1);
+});
+(() => { let x0 = null; const s = $('#vStage');
+  s.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  s.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
+})();
+$('#vDel').onclick = async () => {
+  const it = state.view[state.vIndex];
+  if (!(await ask({ title: '¿Borrar este recuerdo?', text: 'Desaparecerá del álbum para todos.', ok: 'Borrar' }))) return;
+  if (DEMO) { state.demoItems = state.demoItems.filter(i => i.id !== it.id); }
+  else {
+    try {
+      const r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'delete', id: it.id, uid: state.uid, pin: state.pin }) });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error);
+    } catch (e) { toast('No se pudo borrar: ' + e.message); return; }
+  }
+  state.items = state.items.filter(i => i.id !== it.id);
+  closeViewer(); renderAll(); toast('Borrado');
+};
+
+/* ---------- Cola de subida (IndexedDB: sobrevive a cierres y falta de cobertura) ---------- */
+const idb = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open('boda-fotos', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('queue', { keyPath: 'qid' });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('queue', mode); const s = t.objectStore('queue'); const out = fn(s); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); }); };
+  return {
+    put: v => tx('readwrite', s => s.put(v)),
+    del: k => tx('readwrite', s => s.delete(k)),
+    all: () => tx('readonly', s => s.getAll())
+  };
+})();
+const qUI = new Map(); // qid -> {bar, state}
+let uploading = 0;
+const MAX_PARALLEL = 2;
+const MAX_MB = 45;
+
+async function addFiles(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  let skipped = 0;
+  for (const f of files) {
+    if (!/^(image|video)\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) { skipped++; continue; }
+    if (f.size > MAX_MB * 1024 * 1024) { skipped++; toast(`"${f.name}" supera ${MAX_MB} MB. Recorta el vídeo y vuelve a probar.`, 4000); continue; }
+    const job = {
+      qid: Date.now() + '-' + Math.random().toString(36).slice(2),
+      blob: f, name: f.name, mime: f.type || 'image/heic', size: f.size,
+      moment: state.moment, note: $('#note').value.trim(), taken: f.lastModified || Date.now(), tries: 0,
+      compress: $('#compress').checked && /^image\//.test(f.type) && !/gif|svg/.test(f.type)
+    };
+    try { await idb.put(job); } catch (e) { job.memOnly = true; memQueue.push(job); }
+    drawQItem(job);
+  }
+  $('#note').value = '';
+  if (files.length - skipped > 0) toast(navigator.onLine ? 'Subiendo…' : 'Guardado. Se subirá cuando haya cobertura.');
+  pump();
+}
+const memQueue = [];
+function drawQItem(job) {
+  const row = document.createElement('div'); row.className = 'qitem';
+  const th = document.createElement(/^video/.test(job.mime) ? 'div' : 'img'); th.className = 'qthumb';
+  if (th.tagName === 'IMG') { try { th.src = URL.createObjectURL(job.blob); } catch (e) {} } else { th.textContent = ''; th.style.display = 'grid'; th.style.placeItems = 'center'; th.textContent = '▶'; }
+  const info = document.createElement('div'); info.className = 'qinfo';
+  const nm = document.createElement('div'); nm.className = 'qname'; nm.textContent = job.name + ' · ' + (job.size / 1048576).toFixed(1) + ' MB';
+  const bar = document.createElement('div'); bar.className = 'bar'; const fill = document.createElement('i'); bar.appendChild(fill);
+  const st = document.createElement('div'); st.className = 'qstate'; st.textContent = 'En cola';
+  info.append(nm, bar, st); row.append(th, info);
+  $('#queue').appendChild(row);
+  qUI.set(job.qid, { row, fill, st });
+}
+async function shrink(blob) {
+  try {
+    const bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+    const max = CONFIG.COMPRESS_MAX_PX;
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    if (k === 1 && blob.size < 1.5 * 1048576) return null;
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    bmp.close && bmp.close();
+    const out = await new Promise(r => c.toBlob(r, 'image/jpeg', CONFIG.COMPRESS_QUALITY));
+    return out && out.size < blob.size ? out : null;
+  } catch (e) { return null; } // formato que el navegador no sabe leer: se sube el original
+}
+function blobToBase64(blob) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+}
+function postWithProgress(body, onProgress) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', CONFIG.API_URL);
+    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+    x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+    x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error('Respuesta no válida')); } };
+    x.onerror = () => rej(new Error('Sin conexión'));
+    x.timeout = 10 * 60 * 1000; x.ontimeout = () => rej(new Error('Tiempo agotado'));
+    x.send(body);
+  });
+}
+async function pending() {
+  let list = [];
+  try { list = await idb.all(); } catch (e) {}
+  return list.concat(memQueue).sort((a, b) => a.qid < b.qid ? -1 : 1);
+}
+const inFlight = new Set();
+async function pump() {
+  if (!DEMO && !navigator.onLine) return;
+  const list = (await pending()).filter(j => !inFlight.has(j.qid) && !j.failed);
+  for (const job of list) {
+    if (uploading >= MAX_PARALLEL) break;
+    if (!qUI.has(job.qid)) drawQItem(job);
+    uploading++; inFlight.add(job.qid);
+    uploadOne(job).finally(() => { uploading--; inFlight.delete(job.qid); pump(); });
+  }
+}
+async function uploadOne(job) {
+  const ui = qUI.get(job.qid);
+  ui.st.className = 'qstate'; ui.st.textContent = 'Subiendo…';
+  try {
+    let item;
+    if (DEMO) {
+      for (let p = 0; p <= 1; p += .2) { ui.fill.style.width = (p * 100) + '%'; await new Promise(r => setTimeout(r, 120)); }
+      item = { id: job.qid, mime: job.mime, a: state.name || 'Invitado', m: job.moment, n: job.note, u: state.uid, t: Date.now(), local: URL.createObjectURL(job.blob) };
+      state.demoItems.unshift(item);
+    } else {
+      let blob = job.blob, name = job.name, mime = job.mime;
+      if (job.compress) {
+        ui.st.textContent = 'Optimizando…';
+        const small = await shrink(blob);
+        if (small) { blob = small; mime = 'image/jpeg'; name = name.replace(/\.[^.]+$/, '') + '.jpg'; }
+        ui.st.textContent = 'Subiendo…';
+      }
+      const data = await blobToBase64(blob);
+      const j = await postWithProgress(JSON.stringify({
+        action: 'upload', name, mime, data,
+        author: state.name || 'Invitado', moment: job.moment, note: job.note, uid: state.uid, taken: job.taken
+      }), p => { ui.fill.style.width = Math.round(p * 95) + '%'; });
+      if (!j.ok) throw new Error(j.error || 'Error');
+      item = j.item;
+      state.items = [item].concat(state.items.filter(i => i.id !== item.id));
+    }
+    ui.fill.style.width = '100%'; ui.st.textContent = '¡Subida!';
+    if (job.memOnly) memQueue.splice(memQueue.indexOf(job), 1); else await idb.del(job.qid).catch(() => {});
+    setTimeout(() => { ui.row.remove(); qUI.delete(job.qid); }, 1500);
+    if (DEMO) state.items = state.demoItems.slice();
+    renderAll();
+  } catch (e) {
+    if (navigator.onLine) job.tries++;
+    ui.st.className = 'qstate err';
+    if (job.tries >= 5) {
+      job.failed = true;
+      ui.st.textContent = 'No se pudo subir (' + e.message + '). Toca aquí para reintentar.';
+      ui.row.onclick = () => { job.failed = false; job.tries = 0; ui.row.onclick = null; if (!job.memOnly) idb.put(job).then(pump); else pump(); };
+    } else {
+      ui.st.textContent = (navigator.onLine ? 'Error: ' + e.message + '. Reintentando…' : 'Esperando cobertura…');
+    }
+    if (!job.memOnly) idb.put(job).catch(() => {});
+    if (!job.failed) await new Promise(r => setTimeout(r, Math.min(60000, 4000 * Math.max(1, job.tries))));
+  }
+}
+window.addEventListener('online', () => { $('#bannerOffline').classList.add('hidden'); pump(); loadItems(); });
+window.addEventListener('offline', () => $('#bannerOffline').classList.remove('hidden'));
+
+/* ---------- Botones de subida ---------- */
+function ensureName(then) { if (state.name) return then(); askName(then); }
+$('#btnUpload').onclick = () => ensureName(() => $('#filePick').click());
+$('#btnCamera').onclick = () => ensureName(() => $('#fileCam').click());
+$('#btnVideo').onclick = () => ensureName(() => $('#fileVid').click());
+['#filePick', '#fileCam', '#fileVid'].forEach(s => $(s).addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; }));
+$('#fab').onclick = () => ensureName(() => $('#filePick').click());
+const fabObs = new IntersectionObserver(es => es.forEach(e => $('#fab').classList.toggle('on', !e.isIntersecting && state.open)));
+fabObs.observe($('#btnUpload'));
+
+/* ---------- Nombre ---------- */
+let afterName = null;
+function askName(then) {
+  afterName = then || null;
+  $('#nameInput').value = state.name;
+  $('#nameModal').classList.remove('hidden');
+  setTimeout(() => $('#nameInput').focus(), 50);
+}
+function saveName() {
+  const v = $('#nameInput').value.trim();
+  if (!v) { $('#nameInput').focus(); return; }
+  state.name = v; LS.set('boda.name', v); greet();
+  $('#nameModal').classList.add('hidden');
+  if (afterName) { const f = afterName; afterName = null; f(); }
+}
+$('#nameSave').onclick = saveName;
+$('#nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') saveName(); });
+$('#btnMe').onclick = () => askName();
+function greet() { $('#hello').textContent = state.name ? '¡Hola, ' + state.name + '!' : '¡Hola!'; }
+
+/* ---------- Instalación ---------- */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let deferredPrompt = null;
+function showInstall() { if (!standalone && LS.get('boda.installX', '') !== '1') $('#bannerInstall').classList.remove('hidden'); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; showInstall(); });
+if (isIOS) showInstall();
+$('#btnInstall').onclick = async () => {
+  if (deferredPrompt) { deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; deferredPrompt = null; if (r.outcome === 'accepted') $('#bannerInstall').classList.add('hidden'); }
+  else $('#iosModal').classList.remove('hidden');
+};
+$('#btnInstallX').onclick = () => { LS.set('boda.installX', '1'); $('#bannerInstall').classList.add('hidden'); };
+$('#iosOk').onclick = () => $('#iosModal').classList.add('hidden');
+window.addEventListener('appinstalled', () => $('#bannerInstall').classList.add('hidden'));
+
+/* ---------- Modo novios (5 toques en el título) ---------- */
+(() => { let n = 0, t; $('#title').addEventListener('click', async () => {
+  n++; clearTimeout(t); t = setTimeout(() => n = 0, 1500);
+  if (n < 5) return; n = 0;
+  const pin = await ask({ title: 'Modo novios', text: 'Introduce vuestro PIN para poder borrar cualquier foto.', ok: 'Entrar', input: true });
+  if (!pin) return;
+  let ok = DEMO;
+  if (!DEMO) { try { const r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'checkpin', pin }) }); ok = (await r.json()).ok; } catch (e) {} }
+  if (ok) { state.pin = pin; try { sessionStorage.setItem('boda.pin', pin); } catch (e) {} toast('Modo novios activado: podéis borrar cualquier foto'); }
+  else toast('PIN incorrecto');
+}); })();
+
+/* ---------- Proyector ---------- */
+let showTimer = null, showIdx = 0, showFlip = false;
+function showPool() { return state.items.filter(i => !isVideo(i)); }
+function showNext() {
+  const pool = showPool();
+  if (!pool.length) { $('#showCap').textContent = 'Esperando las primeras fotos…'; $('#showWho').textContent = ''; return; }
+  showIdx = showIdx % pool.length;
+  const it = pool[showIdx++];
+  const img = showFlip ? $('#showA') : $('#showB'), old = showFlip ? $('#showB') : $('#showA');
+  showFlip = !showFlip;
+  img.onload = () => { img.classList.add('on'); old.classList.remove('on'); };
+  img.onerror = () => { if (!img.dataset.fb && !it.local) { img.dataset.fb = 1; img.src = thumbFallback(it, 1920); } };
+  delete img.dataset.fb;
+  img.src = thumbUrl(it, 1920);
+  $('#showCap').textContent = it.n ? '“' + it.n + '”' : '';
+  $('#showWho').textContent = it.a;
+}
+$('#btnShow').onclick = () => {
+  $('#show').classList.remove('hidden'); showIdx = 0;
+  document.documentElement.requestFullscreen?.().catch(() => {});
+  try { navigator.wakeLock?.request('screen'); } catch (e) {}
+  showNext(); showTimer = setInterval(showNext, CONFIG.SLIDE_MS);
+};
+function closeShow() { $('#show').classList.add('hidden'); clearInterval(showTimer); if (document.fullscreenElement) document.exitFullscreen?.(); }
+$('#showClose').onclick = closeShow;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#show').classList.contains('hidden')) closeShow(); });
+
+/* ---------- Arranque ---------- */
+state.moment = defaultMoment();
+$('#compress').checked = LS.get('boda.compress', CONFIG.COMPRESS_DEFAULT ? '1' : '0') === '1';
+const hint = () => $('#compressHint').textContent = $('#compress').checked ? 'Fotos optimizadas: suben antes y gastan menos datos' : 'Calidad original: tarda más y ocupa más';
+hint(); $('#compress').addEventListener('change', () => { LS.set('boda.compress', $('#compress').checked ? '1' : '0'); hint(); });
+renderMoments(); greet();
+if (DEMO) $('#bannerDemo').classList.remove('hidden');
+if (!navigator.onLine) $('#bannerOffline').classList.remove('hidden');
+if (!state.name) askName();
+loadItems();
+pending().then(async list => {
+  for (const j of list) { if (j.failed) { j.failed = false; j.tries = 0; await idb.put(j).catch(() => {}); } drawQItem(j); }
+  pump();
+});
+setInterval(() => { if (document.visibilityState === 'visible') loadItems(); }, CONFIG.REFRESH_MS);
+setInterval(pump, 30000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { loadItems(); pump(); } });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
