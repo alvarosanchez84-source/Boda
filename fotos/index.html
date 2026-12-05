@@ -240,7 +240,7 @@
   <div class="sheet">
     <h3 id="dlgTitle"></h3>
     <p id="dlgText"></p>
-    <input id="dlgInput" class="hidden" inputmode="numeric" autocomplete="off">
+    <input id="dlgInput" class="hidden" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="row2" style="margin-top:0"><button class="ghost" id="dlgNo">Cancelar</button><button class="big" id="dlgYes" style="padding:12px"></button></div>
   </div>
 </div>
@@ -321,7 +321,7 @@ function toast(msg, ms = 2600) {
 function ask({ title, text = '', ok = 'Aceptar', input = false }) {
   return new Promise(res => {
     $('#dlgTitle').textContent = title; $('#dlgText').textContent = text; $('#dlgYes').textContent = ok;
-    const inp = $('#dlgInput'); inp.value = ''; inp.classList.toggle('hidden', !input); inp.type = input ? 'password' : 'text';
+    const inp = $('#dlgInput'); inp.value = ''; inp.classList.toggle('hidden', !input); inp.type = input ? 'password' : 'text'; inp.inputMode = 'text'; inp.autocapitalize = 'off';
     $('#dlg').classList.remove('hidden'); if (input) setTimeout(() => inp.focus(), 50);
     const done = v => { $('#dlg').classList.add('hidden'); $('#dlgYes').onclick = $('#dlgNo').onclick = inp.onkeydown = null; res(v); };
     $('#dlgYes').onclick = () => done(input ? inp.value : true);
@@ -685,7 +685,7 @@ window.addEventListener('appinstalled', () => $('#bannerInstall').classList.add(
 (() => { let n = 0, t; $('#title').addEventListener('click', async () => {
   n++; clearTimeout(t); t = setTimeout(() => n = 0, 1500);
   if (n < 5) return; n = 0;
-  const pin = await ask({ title: 'Modo novios', text: 'Introduce vuestro PIN para poder borrar cualquier foto.', ok: 'Entrar', input: true });
+  const pin = await ask({ title: 'Modo novios', text: 'Introduce vuestra clave para poder borrar cualquier foto.', ok: 'Entrar', input: true });
   if (!pin) return;
   let ok = DEMO;
   if (!DEMO) { try { const r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'checkpin', pin }) }); ok = (await r.json()).ok; } catch (e) {} }
