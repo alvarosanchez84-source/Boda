@@ -125,6 +125,17 @@ h2.sec{font-family:"Great Vibes",cursive;font-weight:400;font-size:40px;margin:2
 .g .code{font-size:12px;color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:30px}
 
+/* Alojamiento */
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.unit{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.unit .ut{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.unit .ut b{font-weight:600}
+.unit .ty{font-size:13px;color:var(--muted);white-space:nowrap}
+.unit ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.unit li{padding:3px 0;border-top:1px dashed var(--line)}
+.unit li:first-child{border-top:0}
+.unit .tot{margin-top:8px;font-size:14px;color:var(--green);font-weight:500}
+.hint{font-size:14px;color:var(--muted);margin:-2px 0 12px}
 /* Alergias */
 .notes{display:grid;gap:8px}
 .notes .it{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -161,7 +172,7 @@ footer.f2 a{color:var(--green)}
       <div class="minis">
         <div class="card mini"><div class="lab">Barbacoa del viernes</div><div class="n" id="kBbq">0</div><div class="d">personas</div></div>
         <div class="card mini"><div class="lab">Pendientes</div><div class="n amber" id="kPend">0</div><div class="d" id="kPendD">grupos sin responder</div></div>
-        <div class="card mini"><div class="lab">Apartamentos</div><div class="n" id="kApt">0</div><div class="d">grupos los piden</div></div>
+        <div class="card mini"><div class="lab">Apartamentos</div><div class="n" id="kApt">0</div><div class="d">a reservar</div></div>
         <div class="card mini"><div class="lab">Hostal</div><div class="n" id="kHos">0</div><div class="d" id="kHosD">habitaciones</div></div>
       </div>
     </div>
@@ -173,6 +184,10 @@ footer.f2 a{color:var(--green)}
       <div class="filters" id="filters"></div>
     </div>
     <div class="list" id="list"></div>
+
+    <h2 class="sec">Alojamiento</h2>
+    <p class="hint">Los grupos que comparten llevan el mismo nombre en la columna «Reparto alojamiento» de la hoja (p. ej. Apartamento 1).</p>
+    <div class="units" id="units"></div>
 
     <h2 class="sec">Alergias y notas</h2>
     <div class="notes" id="notes"></div>
@@ -225,6 +240,17 @@ $('#cd').textContent = 'faltan ' + days + ' días';
 
 function accom(s){ s = String(s||'').toLowerCase(); if (s.startsWith('apartamento')) return 'apt'; if (s.includes('doble')) return 'doble'; if (s.includes('triple')) return 'triple'; return ''; }
 
+function units(){
+  const yes = data.confirmaciones.filter(c => c.a === 'Sí' && accom(c.al));
+  const map = new Map();
+  yes.forEach((c, i) => {
+    const t = accom(c.al);
+    const key = c.u ? t + '|' + c.u.toLowerCase() : t + '|#' + i;
+    if (!map.has(key)) map.set(key, { type:t, label:c.u, groups:[] });
+    map.get(key).groups.push(c);
+  });
+  return [...map.values()];
+}
 function build(){
   const groups = new Map(); const loose = [];
   for (const p of data.invitados) {
@@ -261,8 +287,9 @@ function render(){
   if (G) [['yes',yesG],['no',noG]].forEach(([k,n]) => { const i=document.createElement('i'); i.className=k; i.style.width=(n/G*100)+'%'; bar.appendChild(i); });
   $('#kBbq').textContent = yesC.filter(c=>c.b==='Sí').reduce((s,c)=>s+c.ad+c.ni,0);
   $('#kPend').textContent = pend; $('#kPendD').textContent = pend === 1 ? 'grupo sin responder' : 'grupos sin responder';
-  $('#kApt').textContent = yesC.filter(c=>accom(c.al)==='apt').length;
-  const dob = yesC.filter(c=>accom(c.al)==='doble').length, tri = yesC.filter(c=>accom(c.al)==='triple').length;
+  const U = units();
+  $('#kApt').textContent = U.filter(u=>u.type==='apt').length;
+  const dob = U.filter(u=>u.type==='doble').length, tri = U.filter(u=>u.type==='triple').length;
   $('#kHos').textContent = dob + tri; $('#kHosD').textContent = dob + ' dobles · ' + tri + ' triples';
 
   const al = $('#alerts'); al.textContent = '';
@@ -275,6 +302,23 @@ function render(){
   const labels = [['all','Todos'],['yes','Vienen'],['pend','Pendientes'],['no','No pueden'],['un','Sin asignar']];
   const fb = $('#filters'); fb.textContent='';
   labels.forEach(([k,l]) => { if (k==='un' && !counts.un) return; const x=document.createElement('button'); x.className='f'; x.setAttribute('aria-pressed', String(filter===k)); x.textContent=l; const s=document.createElement('span'); s.textContent=counts[k]; x.appendChild(s); x.onclick=()=>{filter=k;render();}; fb.appendChild(x); });
+
+  const ub = $('#units'); ub.textContent='';
+  const tname = { apt:'Apartamento', doble:'Hostal · doble', triple:'Hostal · triple' };
+  if (!U.length) { const d=document.createElement('div'); d.className='empty'; d.textContent='Nadie ha pedido alojamiento todavía.'; ub.appendChild(d); }
+  U.sort((a,b)=> (a.type>b.type?1:a.type<b.type?-1:0) || String(a.label||'~').localeCompare(String(b.label||'~'),'es'))
+   .forEach(u => {
+    const d=document.createElement('div'); d.className='unit';
+    const t=document.createElement('div'); t.className='ut';
+    const bb=document.createElement('b'); bb.textContent = u.label || u.groups[0].n;
+    const ty=document.createElement('span'); ty.className='ty'; ty.textContent = tname[u.type] + (u.label ? '' : ' · sin compartir');
+    t.append(bb, ty); d.appendChild(t);
+    const ul=document.createElement('ul');
+    u.groups.forEach(c => { const li=document.createElement('li'); li.textContent = c.n + ' · ' + (c.ad+c.ni) + (c.ad+c.ni===1?' persona':' personas'); ul.appendChild(li); });
+    if (u.label) d.appendChild(ul);
+    const tot=document.createElement('div'); tot.className='tot'; const n=u.groups.reduce((s,c)=>s+c.ad+c.ni,0); tot.textContent = n + (n===1?' persona':' personas') + (u.groups.length>1 ? ' · ' + u.groups.length + ' grupos' : ''); d.appendChild(tot);
+    ub.appendChild(d);
+  });
 
   const notes = $('#notes'); notes.textContent='';
   const withNotes = data.confirmaciones.filter(c => (c.no||'').trim() || (c.e||'').trim());
@@ -316,7 +360,7 @@ function renderList(){
       if (c.a === 'Sí') {
         tag((c.ad+c.ni) + ' vienen' + (c.ni ? ' (' + c.ni + ' niño' + (c.ni===1?'':'s') + ')' : ''));
         tag(c.b === 'Sí' ? 'Barbacoa: sí' : 'Barbacoa: no');
-        if (accom(c.al)) tag(c.al.replace(/\s*\(.*\)/,''));
+        if (accom(c.al)) tag(c.u ? c.u : c.al.replace(/\s*\(.*\)/,''));
       }
       if (i.kind==='un' || (c.n && c.n !== i.title)) tag('Firmado: «' + c.n + '»');
       if (c.f) tag(new Date(c.f).toLocaleDateString('es-ES',{day:'numeric',month:'short'}));
