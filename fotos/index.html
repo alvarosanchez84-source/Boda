@@ -586,7 +586,7 @@ async function pump() {
     if (uploading >= MAX_PARALLEL) break;
     if (!qUI.has(job.qid)) drawQItem(job);
     uploading++; inFlight.add(job.qid);
-    uploadOne(job).finally(() => { uploading--; inFlight.delete(job.qid); pump(); });
+    uploadOne(job).finally(() => { uploading--; inFlight.delete(job.qid); if (reloadWanted && !inFlight.size) { reloadWhenIdle(); return; } pump(); });
   }
 }
 async function uploadOne(job) {
@@ -738,9 +738,17 @@ pending().then(async list => {
 setInterval(() => { if (document.visibilityState === 'visible') loadItems(); }, CONFIG.REFRESH_MS);
 setInterval(pump, 30000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { loadItems(); pump(); } });
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+  r.update();
+  // Busca versiones nuevas también con la app abierta: cada 10 min y al volver a ella
+  setInterval(() => r.update().catch(() => {}), 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); });
+}).catch(() => {});
 let swReloaded = false; const hadSW = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
-if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReloaded || !hadSW || $('#queue').children.length) return; swReloaded = true; location.reload(); });
+let reloadWanted = false;
+function reloadWhenIdle() { if (swReloaded) return; if (inFlight.size) { reloadWanted = true; return; } swReloaded = true; location.reload(); }
+// La cola está guardada en el móvil (IndexedDB): recargar no pierde nada; solo esperamos a que no haya una subida a medias
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW) reloadWhenIdle(); });
 </script>
 </body>
 </html>
