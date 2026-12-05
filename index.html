@@ -422,8 +422,9 @@ const API='https://script.google.com/macros/s/AKfycbxcUPp9DBd3DqdnyJIPKHuo4GxjMX
 let invOk='';
 {let c='';try{c=(new URLSearchParams(location.search).get('inv')||localStorage.getItem('boda.inv')||'').trim().toLowerCase()}catch(e){}
  if(c)fetch(API+'?action=invite&code='+encodeURIComponent(c)).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;invOk=c;try{localStorage.setItem('boda.inv',c)}catch(e){}
-  const h=document.getElementById('invHello');h.textContent='¡Hola, '+j.name+'! Esta invitación es para vosotros.';h.hidden=false;
-  const n=document.getElementById('nombre');if(!n.value.trim())n.value=j.name;
+  const g=String(j.name||'').trim();const greet=/^¡?\s*hola/i.test(g)?(g.charAt(0)==='¡'?g:'¡'+g):'¡Hola, '+(g||j.names)+'!';
+  const h=document.getElementById('invHello');h.textContent=greet+' Esta invitación es para vosotros.';h.hidden=false;
+  const n=document.getElementById('nombre');if(!n.value.trim())n.value=j.names||g;
   if(j.people>0)document.getElementById('ad').value=j.people;sync()}).catch(()=>{})}
 f.addEventListener('submit',async e=>{
  e.preventDefault();msg.className='';
