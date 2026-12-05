@@ -208,19 +208,21 @@ const store = {
 let pin = store.get('boda.panel');
 let data = null, filter = 'all';
 
-async function load(silent){
-  if (!silent) $('#reload').classList.add('spin');
+async function load(silent, fresh){
+  $('#reload').classList.add('spin'); if (data) $('#upd').textContent = 'Actualizando…';
   try {
-    const r = await fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'panel', pin }) });
+    const r = await fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'panel', pin, fresh: !!fresh }) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || 'Error');
     data = j; render();
+    try { store.set('boda.panel.data', JSON.stringify({ t: Date.now(), d: j }), !!localStorage.getItem('boda.panel')); } catch(e){}
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
     $('#upd').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
     return true;
   } catch(e) {
     if (e.message === 'Clave incorrecta') { store.del('boda.panel'); pin=''; showLogin('Clave incorrecta'); }
     else if (!data) showLogin('No se ha podido conectar. Prueba de nuevo.');
+    else $('#upd').textContent = 'Sin conexión · datos guardados';
     return false;
   } finally { $('#reload').classList.remove('spin'); }
 }
@@ -229,10 +231,10 @@ function showLogin(msg){ $('#app').classList.add('hidden'); $('#login').classLis
 $('#lform').addEventListener('submit', async e => {
   e.preventDefault(); pin = $('#pin').value.trim(); if (!pin) return;
   $('#lerr').textContent = 'Comprobando…';
-  if (await load()) store.set('boda.panel', pin, $('#rem').checked);
+  if (await load(false, true)) { store.set('boda.panel', pin, $('#rem').checked); try { store.set('boda.panel.data', JSON.stringify({ t: Date.now(), d: data }), $('#rem').checked); } catch(e){} }
 });
-$('#reload').onclick = () => load();
-$('#logout').onclick = () => { store.del('boda.panel'); pin=''; data=null; $('#pin').value=''; showLogin(''); };
+$('#reload').onclick = () => load(false, true);
+$('#logout').onclick = () => { store.del('boda.panel'); store.del('boda.panel.data'); pin=''; data=null; $('#pin').value=''; showLogin(''); };
 $('#q').addEventListener('input', renderList);
 
 const days = Math.max(0, Math.ceil((new Date(2027,5,18) - new Date()) / 864e5));
@@ -371,7 +373,17 @@ function renderList(){
   }
 }
 
-if (pin) { load(); } else showLogin('');
+function fromCache(){
+  try {
+    const c = JSON.parse(store.get('boda.panel.data') || 'null');
+    if (!c || !c.d) return false;
+    data = c.d; render();
+    $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+    $('#upd').textContent = 'Actualizando…';
+    return true;
+  } catch(e) { return false; }
+}
+if (pin) { fromCache(); load(true); } else showLogin('');
 setInterval(() => { if (pin && document.visibilityState==='visible') load(true); }, 60000);
 }
 </script>
