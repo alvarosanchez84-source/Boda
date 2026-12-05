@@ -561,16 +561,17 @@ function blobToBase64(blob) {
   return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
 }
 function postWithProgress(body, onProgress) {
-  return new Promise((res, rej) => {
-    const x = new XMLHttpRequest();
-    x.open('POST', CONFIG.API_URL);
-    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-    x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
-    x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error('Respuesta no válida')); } };
-    x.onerror = () => rej(new Error('Sin conexión'));
-    x.timeout = 10 * 60 * 1000; x.ontimeout = () => rej(new Error('Tiempo agotado'));
-    x.send(body);
-  });
+  // fetch con cuerpo de texto = petición "simple": Google la acepta sin preflight CORS.
+  // (XMLHttpRequest con upload.onprogress obliga a un preflight que Apps Script no responde.)
+  const est = Math.max(1500, body.length / 250);   // ~250 KB/s estimados para la barra
+  const t0 = Date.now();
+  const timer = setInterval(() => onProgress(Math.min(0.9, 1 - Math.exp(-(Date.now() - t0) / est))), 250);
+  const ctrl = new AbortController();
+  const kill = setTimeout(() => ctrl.abort(), 10 * 60 * 1000);
+  return fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, signal: ctrl.signal })
+    .then(r => r.json())
+    .catch(e => { throw new Error(e && e.name === 'AbortError' ? 'Tiempo agotado' : 'Sin conexión'); })
+    .finally(() => { clearInterval(timer); clearTimeout(kill); });
 }
 async function pending() {
   let list = [];

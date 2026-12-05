@@ -1,5 +1,5 @@
 // Service worker: permite abrir la app sin cobertura (la finca puede tener poca señal).
-const CACHE = 'boda-fotos-v4';
+const CACHE = 'boda-fotos-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './banner.jpg'];
 
 self.addEventListener('install', e => {
