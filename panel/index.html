@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Panel de invitados · Álvaro y Dani</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../fotos/icons/icon-192.png">
+<link rel="apple-touch-icon" href="../fotos/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Invitados">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Panel privado de los novios: mismo papel, verdes y granate que la web de la boda */
+:root{
+  --bg:#f2f4ef; --card:#fff; --ink:#262826; --muted:#5d625d; --line:#dfe4d8;
+  --green:#5f7d58; --green-2:#a7c49f; --green-bg:#e9f0e5; --wine:#7d2e35; --wine-bg:#f6e8e9;
+  --amber:#9a6a12; --amber-bg:#fbf0d9;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px calc(40px + var(--safe-b))}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+
+/* Acceso */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(38,40,38,.06)}
+.lcard img{width:180px;height:auto;opacity:.85;-webkit-mask-image:radial-gradient(ellipse 70% 68% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 68% at 50% 45%,#000 55%,transparent 100%)}
+.lcard h1{font-size:46px;margin:-14px 0 0;line-height:1.1}
+.lcard p{color:var(--muted);margin:4px 0 20px}
+.lcard input{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:17px;text-align:center;margin-bottom:12px}
+.lcard input:focus,.search:focus{outline:2px solid var(--green);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:12px;background:var(--wine);color:#fff;font-weight:600;padding:12px 18px;cursor:pointer;text-decoration:none}
+.btn.full{width:100%}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn svg{width:18px;height:18px}
+.remember{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:var(--muted);margin-top:12px}
+#lerr{color:var(--wine);font-size:14px;min-height:20px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="lcard" id="lform" autocomplete="off">
+    <img src="../fotos/banner.jpg" alt="" width="768" height="450">
+    <h1 class="script">Álvaro y Dani</h1>
+    <p>Panel de invitados</p>
+    <label for="pin" class="hidden">Clave de los novios</label>
+    <input id="pin" type="password" placeholder="Clave de los novios" autocapitalize="off" spellcheck="false" required>
+    <button class="btn full" type="submit">Entrar</button>
+    <label class="remember"><input type="checkbox" id="rem" checked> Recordar en este dispositivo</label>
+    <div id="lerr" role="alert"></div>
+  </form>
+</section>
+
+<style>
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:calc(14px + var(--safe-t)) 0 16px}
+.tbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tbar img{width:74px;height:44px;object-fit:cover;object-position:center 25%;border-radius:8px;opacity:.85}
+.tbar h1{font-size:38px;margin:0;line-height:1}
+.tbar .sub{color:var(--muted);font-size:14px}
+.tbar .grow{flex:1}
+.tbar .acts{display:flex;gap:8px}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.icon svg{width:20px;height:20px}
+.icon.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.updated{font-size:13px;color:var(--muted)}
+
+/* Cifras */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:18px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.big{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.big .n{font-size:clamp(64px,12vw,96px);line-height:.9;font-weight:500;color:var(--green);font-variant-numeric:tabular-nums}
+.big .of{font-size:18px;color:var(--muted);padding-bottom:10px}
+.lab{font-size:14px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:var(--bg);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.prog{margin-top:18px}
+.prog .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.bar{height:12px;border-radius:6px;background:#eceee8;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .yes{background:var(--green)} .bar .no{background:var(--wine)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mini .n{font-size:40px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.mini .d{font-size:13px;color:var(--muted);margin-top:4px}
+.mini .n.wine{color:var(--wine)} .mini .n.amber{color:var(--amber)}
+
+/* Avisos */
+.alert{display:flex;gap:12px;align-items:flex-start;background:var(--amber-bg);border-radius:14px;padding:14px 16px;margin-top:14px;color:#5a3f08}
+.alert svg{width:22px;height:22px;flex:none;margin-top:2px}
+.alert b{font-weight:600}
+
+/* Lista */
+h2.sec{font-family:"Great Vibes",cursive;font-weight:400;font-size:40px;margin:28px 0 8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search{flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px;background:#fff;min-height:46px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.f{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:40px}
+.f[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.f span{opacity:.7;margin-left:4px}
+.list{display:grid;gap:10px}
+.g{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:7px}
+.st-yes .dot{background:var(--green)} .st-no .dot{background:var(--wine)} .st-pend .dot{background:#c9cdc4} .st-un .dot{background:var(--amber)}
+.g .name{font-weight:500}
+.g .ppl{font-size:14px;color:var(--muted)}
+.g .meta{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.g .tag{font-size:13px;border-radius:8px;padding:2px 9px;background:var(--bg);white-space:nowrap}
+.g .tag.note{white-space:normal;background:var(--amber-bg);color:#5a3f08}
+.g .badge{font-size:13px;font-weight:600;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.st-yes .badge{background:var(--green-bg);color:#3c5636} .st-no .badge{background:var(--wine-bg);color:var(--wine)}
+.st-pend .badge{background:#eef0eb;color:var(--muted)} .st-un .badge{background:var(--amber-bg);color:#6b4a0e}
+.g .code{font-size:12px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:30px}
+
+/* Alergias */
+.notes{display:grid;gap:8px}
+.notes .it{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.notes .it b{font-weight:600}
+footer.f2{margin-top:30px;text-align:center;color:var(--muted);font-size:14px}
+footer.f2 a{color:var(--green)}
+</style>
+
+<main id="app" class="hidden">
+  <header class="top"><div class="wrap tbar">
+    <img src="../fotos/banner.jpg" alt="" width="768" height="450">
+    <div><h1 class="script">Álvaro y Dani</h1><div class="sub">Invitados · <span id="cd"></span></div></div>
+    <div class="grow"></div>
+    <span class="updated" id="upd"></span>
+    <div class="acts">
+      <button class="icon" id="reload" aria-label="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      <a class="icon" id="sheetLink" target="_blank" rel="noopener" aria-label="Abrir la hoja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></a>
+      <button class="icon" id="logout" aria-label="Salir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg></button>
+    </div>
+  </div></header>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="card">
+        <div class="lab">Personas que vienen</div>
+        <div class="big"><span class="n" id="kYes">0</span><span class="of" id="kOf"></span></div>
+        <div class="chips" id="kChips"></div>
+        <div class="prog">
+          <div class="row"><span>Respuestas de los grupos</span><b id="kResp"></b></div>
+          <div class="bar" id="kBar"></div>
+          <div class="legend"><span><b style="background:var(--green)"></b>Vienen</span><span><b style="background:var(--wine)"></b>No pueden</span><span><b style="background:#eceee8;border:1px solid var(--line)"></b>Pendientes</span></div>
+        </div>
+      </div>
+      <div class="minis">
+        <div class="card mini"><div class="lab">Barbacoa del viernes</div><div class="n" id="kBbq">0</div><div class="d">personas</div></div>
+        <div class="card mini"><div class="lab">Pendientes</div><div class="n amber" id="kPend">0</div><div class="d" id="kPendD">grupos sin responder</div></div>
+        <div class="card mini"><div class="lab">Apartamentos</div><div class="n" id="kApt">0</div><div class="d">grupos los piden</div></div>
+        <div class="card mini"><div class="lab">Hostal</div><div class="n" id="kHos">0</div><div class="d" id="kHosD">habitaciones</div></div>
+      </div>
+    </div>
+    <div id="alerts"></div>
+
+    <h2 class="sec">Grupos</h2>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Buscar por nombre…" aria-label="Buscar invitados">
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="list" id="list"></div>
+
+    <h2 class="sec">Alergias y notas</h2>
+    <div class="notes" id="notes"></div>
+
+    <footer class="f2">Para añadir o corregir invitados, usa la <a id="sheetLink2" target="_blank" rel="noopener">hoja de cálculo</a>. El panel se actualiza solo.</footer>
+  </div>
+</main>
+
+<script>
+{
+const API = 'https://script.google.com/macros/s/AKfycbxcUPp9DBd3DqdnyJIPKHuo4GxjMXx9o_zXxfP04NHhw0VWBJpB7vOLNCroILrI2r4j/exec';
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try { return localStorage.getItem(k) || sessionStorage.getItem(k) || ''; } catch(e){ return ''; } },
+  set(k,v,keep){ try { (keep ? localStorage : sessionStorage).setItem(k,v); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch(e){} }
+};
+let pin = store.get('boda.panel');
+let data = null, filter = 'all';
+
+async function load(silent){
+  if (!silent) $('#reload').classList.add('spin');
+  try {
+    const r = await fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'panel', pin }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Error');
+    data = j; render();
+    $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+    $('#upd').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+    return true;
+  } catch(e) {
+    if (e.message === 'Clave incorrecta') { store.del('boda.panel'); pin=''; showLogin('Clave incorrecta'); }
+    else if (!data) showLogin('No se ha podido conectar. Prueba de nuevo.');
+    return false;
+  } finally { $('#reload').classList.remove('spin'); }
+}
+function showLogin(msg){ $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#lerr').textContent = msg || ''; }
+
+$('#lform').addEventListener('submit', async e => {
+  e.preventDefault(); pin = $('#pin').value.trim(); if (!pin) return;
+  $('#lerr').textContent = 'Comprobando…';
+  if (await load()) store.set('boda.panel', pin, $('#rem').checked);
+});
+$('#reload').onclick = () => load();
+$('#logout').onclick = () => { store.del('boda.panel'); pin=''; data=null; $('#pin').value=''; showLogin(''); };
+$('#q').addEventListener('input', renderList);
+
+const days = Math.max(0, Math.ceil((new Date(2027,5,18) - new Date()) / 864e5));
+$('#cd').textContent = 'faltan ' + days + ' días';
+
+function accom(s){ s = String(s||'').toLowerCase(); if (s.startsWith('apartamento')) return 'apt'; if (s.includes('doble')) return 'doble'; if (s.includes('triple')) return 'triple'; return ''; }
+
+function build(){
+  const groups = new Map(); const loose = [];
+  for (const p of data.invitados) {
+    if (!p.c) { loose.push(p); continue; }
+    if (!groups.has(p.c)) groups.set(p.c, { code:p.c, greet:'', people:[] });
+    const g = groups.get(p.c); if (!g.greet && p.s) g.greet = p.s; if (p.n) g.people.push(p.n);
+  }
+  const confBy = new Map(); const unassigned = [];
+  for (const c of data.confirmaciones) {
+    if (c.c && groups.has(c.c)) confBy.set(c.c, c); else unassigned.push(c);
+  }
+  const items = [];
+  for (const g of groups.values()) {
+    const c = confBy.get(g.code);
+    const names = g.people.length ? g.people.join(', ') : g.greet;
+    items.push({ kind: c ? (c.a === 'Sí' ? 'yes' : 'no') : 'pend', title: names, sub: g.people.length + (g.people.length === 1 ? ' persona invitada' : ' personas invitadas'), code: g.code, conf: c });
+  }
+  for (const c of unassigned) items.push({ kind:'un', title: c.n, sub:'Confirmación sin asignar a un grupo' + (c.c ? ' (código «' + c.c + '» no está en la lista)' : ''), conf: c });
+  return { groups, items, unassigned, loose };
+}
+
+function render(){
+  const b = build(); data._b = b;
+  const yesC = data.confirmaciones.filter(c => c.a === 'Sí');
+  const ad = yesC.reduce((s,c)=>s+c.ad,0), ni = yesC.reduce((s,c)=>s+c.ni,0);
+  const invited = data.invitados.filter(p => p.n).length;
+  $('#kYes').textContent = ad + ni;
+  $('#kOf').textContent = invited ? 'de ' + invited + ' invitados en la lista' : '';
+  const chips = [ad + ' adulto' + (ad===1?'':'s'), ni + ' niño' + (ni===1?'':'s'), (n=>n+(n===1?' grupo no puede':' grupos no pueden'))(data.confirmaciones.filter(c=>c.a==='No').length)];
+  $('#kChips').textContent = ''; chips.forEach(t => { const s=document.createElement('span'); s.className='chip'; s.textContent=t; $('#kChips').appendChild(s); });
+  const G = b.groups.size, yesG = b.items.filter(i=>i.kind==='yes').length, noG = b.items.filter(i=>i.kind==='no').length, pend = b.items.filter(i=>i.kind==='pend').length;
+  $('#kResp').textContent = (yesG + noG) + ' de ' + G;
+  const bar = $('#kBar'); bar.textContent = '';
+  if (G) [['yes',yesG],['no',noG]].forEach(([k,n]) => { const i=document.createElement('i'); i.className=k; i.style.width=(n/G*100)+'%'; bar.appendChild(i); });
+  $('#kBbq').textContent = yesC.filter(c=>c.b==='Sí').reduce((s,c)=>s+c.ad+c.ni,0);
+  $('#kPend').textContent = pend; $('#kPendD').textContent = pend === 1 ? 'grupo sin responder' : 'grupos sin responder';
+  $('#kApt').textContent = yesC.filter(c=>accom(c.al)==='apt').length;
+  const dob = yesC.filter(c=>accom(c.al)==='doble').length, tri = yesC.filter(c=>accom(c.al)==='triple').length;
+  $('#kHos').textContent = dob + tri; $('#kHosD').textContent = dob + ' dobles · ' + tri + ' triples';
+
+  const al = $('#alerts'); al.textContent = '';
+  const warn = (html) => { const d=document.createElement('div'); d.className='alert'; d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/></svg><div></div>'; d.lastChild.append(...html); al.appendChild(d); };
+  const B = t => { const e=document.createElement('b'); e.textContent=t; return e; };
+  if (b.unassigned.length) warn([B(b.unassigned.length + (b.unassigned.length===1?' confirmación sin asignar':' confirmaciones sin asignar')), document.createTextNode('. Están contadas en los totales. Para enlazarlas, escribe el código de su grupo en la columna «Código» de la pestaña Confirmaciones.')]);
+  if (b.loose.length) warn([B(b.loose.length + (b.loose.length===1?' persona sin código':' personas sin código')), document.createTextNode(' en la lista (' + b.loose.slice(0,4).map(p=>p.n).join(', ') + (b.loose.length>4?'…':'') + '). Ponles el código de su grupo para que tengan enlace.')]);
+
+  const counts = { all:b.items.length, yes:yesG, no:noG, pend, un:b.unassigned.length };
+  const labels = [['all','Todos'],['yes','Vienen'],['pend','Pendientes'],['no','No pueden'],['un','Sin asignar']];
+  const fb = $('#filters'); fb.textContent='';
+  labels.forEach(([k,l]) => { if (k==='un' && !counts.un) return; const x=document.createElement('button'); x.className='f'; x.setAttribute('aria-pressed', String(filter===k)); x.textContent=l; const s=document.createElement('span'); s.textContent=counts[k]; x.appendChild(s); x.onclick=()=>{filter=k;render();}; fb.appendChild(x); });
+
+  const notes = $('#notes'); notes.textContent='';
+  const withNotes = data.confirmaciones.filter(c => (c.no||'').trim() || (c.e||'').trim());
+  if (!withNotes.length) { const d=document.createElement('div'); d.className='empty'; d.textContent='Nadie ha indicado alergias ni notas todavía.'; notes.appendChild(d); }
+  withNotes.forEach(c => { const d=document.createElement('div'); d.className='it'; d.append(B(c.n)); d.append(document.createTextNode(' · ' + [c.no, c.e ? 'Edades de los niños: ' + c.e : ''].filter(Boolean).join(' · '))); notes.appendChild(d); });
+
+  const sl = data.sheet && data.sheet.startsWith('https://') ? data.sheet : '';
+  $('#sheetLink').href = sl || '#'; $('#sheetLink2').href = sl || '#';
+  renderList();
+}
+
+const order = { un:0, pend:1, yes:2, no:3 };
+function renderList(){
+  if (!data) return;
+  const q = $('#q').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const items = data._b.items
+    .filter(i => filter==='all' || i.kind===filter)
+    .filter(i => !q || norm(i.title + ' ' + (i.conf ? i.conf.n : '') + ' ' + (i.code||'')).includes(q))
+    .sort((a,b) => order[a.kind]-order[b.kind] || a.title.localeCompare(b.title,'es'));
+  const list = $('#list'); list.textContent='';
+  if (!items.length) { const d=document.createElement('div'); d.className='empty'; d.textContent = data._b.items.length ? 'Nadie coincide con la búsqueda.' : 'Todavía no hay invitados en la lista.'; list.appendChild(d); return; }
+  const badge = { yes:'Vienen', no:'No pueden', pend:'Pendiente', un:'Sin asignar' };
+  for (const i of items) {
+    const el = document.createElement('div'); el.className = 'g st-' + i.kind;
+    const dot = document.createElement('span'); dot.className='dot';
+    const mid = document.createElement('div');
+    const nm = document.createElement('div'); nm.className='name'; nm.textContent = i.title;
+    const sb = document.createElement('div'); sb.className='ppl'; sb.textContent = i.sub;
+    mid.append(nm, sb);
+    const right = document.createElement('div'); right.style.textAlign='right';
+    const bd = document.createElement('span'); bd.className='badge'; bd.textContent = badge[i.kind]; right.appendChild(bd);
+    if (i.code) { const cd=document.createElement('div'); cd.className='code'; cd.textContent='código ' + i.code; right.appendChild(cd); }
+    el.append(dot, mid, right);
+    const c = i.conf;
+    if (c) {
+      const meta = document.createElement('div'); meta.className='meta';
+      const tag = (t,cls) => { const s=document.createElement('span'); s.className='tag'+(cls?' '+cls:''); s.textContent=t; meta.appendChild(s); };
+      if (c.a === 'Sí') {
+        tag((c.ad+c.ni) + ' vienen' + (c.ni ? ' (' + c.ni + ' niño' + (c.ni===1?'':'s') + ')' : ''));
+        tag(c.b === 'Sí' ? 'Barbacoa: sí' : 'Barbacoa: no');
+        if (accom(c.al)) tag(c.al.replace(/\s*\(.*\)/,''));
+      }
+      if (i.kind==='un' || (c.n && c.n !== i.title)) tag('Firmado: «' + c.n + '»');
+      if (c.f) tag(new Date(c.f).toLocaleDateString('es-ES',{day:'numeric',month:'short'}));
+      if ((c.no||'').trim()) tag(c.no, 'note');
+      el.appendChild(meta);
+    }
+    list.appendChild(el);
+  }
+}
+
+if (pin) { load(); } else showLogin('');
+setInterval(() => { if (pin && document.visibilityState==='visible') load(true); }, 60000);
+}
+</script>
+</body>
+</html>
