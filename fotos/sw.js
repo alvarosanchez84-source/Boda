@@ -1,5 +1,5 @@
 // Service worker: permite abrir la app sin cobertura (la finca puede tener poca señal).
-const CACHE = 'boda-fotos-v3';
+const CACHE = 'boda-fotos-v4';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './banner.jpg'];
 
 self.addEventListener('install', e => {
@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // Drive y Apps Script van directos
   // Red primero (para recibir cambios), caché si no hay conexión
   e.respondWith(
-    fetch(e.request).then(r => {
+    fetch(e.request.url, { cache: 'no-cache' }).then(r => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return r;
