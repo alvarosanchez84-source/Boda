@@ -369,7 +369,14 @@ function renderList(){
       if (i.kind==='un' || (c.n && c.n !== i.title)) tag('Firmado: «' + c.n + '»');
       if (c.f) tag(new Date(c.f).toLocaleDateString('es-ES',{day:'numeric',month:'short'}));
       if ((c.no||'').trim()) tag(c.no, 'note');
-      if (i.part && !/no vienen?:/i.test(c.no||'')) tag('Falta saber quién no viene', 'note');
+      if (i.part && !/no vienen?:/i.test(c.no||'')) {
+        const nz = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        const ppl = (data._b.groups.get(i.code)||{people:[]}).people;
+        const signed = nz(c.n);
+        const miss = ppl.filter(p => !signed.includes(nz(p).split(' ')[0]));
+        if (miss.length && miss.length === ppl.length - i.nCome) tag('No viene' + (miss.length>1?'n':'') + ': ' + miss.join(', '), 'note');
+        else tag('Falta saber quién no viene', 'note');
+      }
       el.appendChild(meta);
     }
     list.appendChild(el);
