@@ -254,6 +254,9 @@ function units(){
   return [...map.values()];
 }
 function build(){
+  const nc = v => String(v||'').trim().toLowerCase();
+  for (const p of data.invitados) p.c = nc(p.c);
+  for (const c of data.confirmaciones) c.c = nc(c.c);
   const groups = new Map(); const loose = [];
   for (const p of data.invitados) {
     if (!p.c) { loose.push(p); continue; }
