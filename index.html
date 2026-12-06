@@ -355,6 +355,7 @@ body.locked{overflow:hidden}
    <label><input type="radio" name="asistencia" value="Sí" checked>Sí, allí estaremos</label>
    <label><input type="radio" name="asistencia" value="No">No podemos ir</label>
   </div></fieldset>
+  <fieldset class="full" id="whoF" hidden><legend>¿Quién viene?</legend><div class="seg" id="who"></div></fieldset>
   <div class="full counts"><div><label for="ad">Adultos</label><input type="number" id="ad" min="0" max="12" value="2" inputmode="numeric"></div><div><label for="ni">Niños (hasta 12 años)</label><input type="number" id="ni" min="0" max="12" value="0" inputmode="numeric"></div><input type="hidden" id="num" name="personas" value="2"></div>
   <div class="full" id="edadF" hidden><label for="edades">Edades de los niños</label><input type="text" id="edades" placeholder="Por ejemplo: 3 y 7 años"></div>
   <fieldset><legend>Barbacoa del viernes</legend><div class="seg">
@@ -413,10 +414,12 @@ const build=()=>{
  if(yes()){t+='\nPersonas: '+who()+'\nBarbacoa del viernes: '+val('barbacoa').toLowerCase()+'\nAlojamiento: '+(val('necesita_alojamiento')==='Sí'?document.getElementById('aloj').value:'no necesitamos')}
  const n=document.getElementById('notas').value.trim();if(n)t+='\nNotas: '+n;
  return t};
-const sync=()=>{const y=yes();const need=val('necesita_alojamiento')==='Sí';document.getElementById('alojF').hidden=!(y&&need);for(const r of f.querySelectorAll('input[name=necesita_alojamiento]'))r.disabled=!y;
+const sync=()=>{const y=yes();{const wf=document.getElementById('whoF');wf.hidden=!(y&&wf.dataset.on);}const need=val('necesita_alojamiento')==='Sí';document.getElementById('alojF').hidden=!(y&&need);for(const r of f.querySelectorAll('input[name=necesita_alojamiento]'))r.disabled=!y;
  for(const id of ['ad','ni','edades','aloj'])document.getElementById(id).disabled=!y;document.getElementById('edadF').hidden=!(y&&nv('ni')>0);document.getElementById('num').value=who();
  for(const r of f.querySelectorAll('input[name=barbacoa]'))r.disabled=!y};
 f.addEventListener('change',sync);f.addEventListener('input',sync);sync();
+const whoNames=()=>{const all=[...document.querySelectorAll('#who input')];return{si:all.filter(i=>i.checked).map(i=>i.value),no:all.filter(i=>!i.checked).map(i=>i.value)}};
+document.getElementById('who').addEventListener('change',()=>{const w=whoNames();document.getElementById('ad').value=Math.max(0,w.si.length-nv('ni'));sync()});
 /* invitación personal: ?inv=codigo */
 const API='https://script.google.com/macros/s/AKfycbxcUPp9DBd3DqdnyJIPKHuo4GxjMXx9o_zXxfP04NHhw0VWBJpB7vOLNCroILrI2r4j/exec';
 let invOk='';
@@ -425,7 +428,10 @@ let invOk='';
   const g=String(j.name||'').trim();const greet=/^¡?\s*hola/i.test(g)?(g.charAt(0)==='¡'?g:'¡'+g):'¡Hola, '+(g||j.names)+'!';
   const h=document.getElementById('invHello');h.textContent=greet+' Esta invitación es para vosotros.';h.hidden=false;
   const n=document.getElementById('nombre');if(!n.value.trim())n.value=j.names||g;
-  if(j.people>0)document.getElementById('ad').value=j.people;sync()}).catch(()=>{})}
+  if(j.people>0)document.getElementById('ad').value=j.people;
+  const ppl=String(j.names||'').split(/\s*,\s*|\s+y\s+|\s+e\s+/).map(s=>s.trim()).filter(Boolean);
+  if(ppl.length>1){const w=document.getElementById('who');w.textContent='';for(const nm of ppl){const l=document.createElement('label');const i=document.createElement('input');i.type='checkbox';i.checked=true;i.value=nm;l.append(i,document.createTextNode(nm));w.appendChild(l)}document.getElementById('whoF').dataset.on='1'}
+  sync()}).catch(()=>{})}
 f.addEventListener('submit',async e=>{
  e.preventDefault();msg.className='';
  sync();if(yes()&&nv('ad')+nv('ni')<1){msg.className='err';msg.textContent='Indicad al menos una persona.';return}
@@ -435,6 +441,7 @@ f.addEventListener('submit',async e=>{
  
  try{
   const body={action:'rsvp',code:invOk,nombre:document.getElementById('nombre').value.trim(),asistencia:yes()?'Sí':'No',adultos:nv('ad'),ninos:nv('ni'),edades:document.getElementById('edades').value.trim(),barbacoa:val('barbacoa'),alojamiento:val('necesita_alojamiento')==='Sí'?document.getElementById('aloj').value:'No necesitamos',notas:document.getElementById('notas').value.trim()};
+  if(yes()&&document.getElementById('whoF').dataset.on){const w=whoNames();if(w.no.length)body.notas=('Vienen: '+w.si.join(', ')+' · No viene'+(w.no.length>1?'n':'')+': '+w.no.join(', ')+(body.notas?' · '+body.notas:''));}
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
   const j=await r.json();if(!j.ok)throw new Error(j.error||'error');
   const t=encodeURIComponent(build());

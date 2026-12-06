@@ -268,7 +268,9 @@ function build(){
   for (const g of groups.values()) {
     const c = confBy.get(g.code);
     const names = g.people.length ? g.people.join(', ') : g.greet;
-    items.push({ kind: c ? (c.a === 'Sí' ? 'yes' : 'no') : 'pend', title: names, sub: g.people.length + (g.people.length === 1 ? ' persona invitada' : ' personas invitadas'), code: g.code, conf: c });
+    const nCome = c && c.a === 'Sí' ? (c.ad + c.ni) : 0;
+    const part = c && c.a === 'Sí' && g.people.length > 1 && nCome < g.people.length;
+    items.push({ kind: c ? (c.a === 'Sí' ? 'yes' : 'no') : 'pend', part, nCome, title: names, sub: g.people.length + (g.people.length === 1 ? ' persona invitada' : ' personas invitadas') + (part ? ' · vienen ' + nCome : ''), code: g.code, conf: c });
   }
   for (const c of unassigned) items.push({ kind:'un', title: c.n, sub:'Confirmación sin asignar a un grupo' + (c.c ? ' (código «' + c.c + '» no está en la lista)' : ''), conf: c });
   return { groups, items, unassigned, loose };
@@ -352,7 +354,7 @@ function renderList(){
     const sb = document.createElement('div'); sb.className='ppl'; sb.textContent = i.sub;
     mid.append(nm, sb);
     const right = document.createElement('div'); right.style.textAlign='right';
-    const bd = document.createElement('span'); bd.className='badge'; bd.textContent = badge[i.kind]; right.appendChild(bd);
+    const bd = document.createElement('span'); bd.className='badge'; bd.textContent = i.part ? 'Vienen ' + i.nCome + ' de ' + (data._b.groups.get(i.code)||{people:[]}).people.length : badge[i.kind]; right.appendChild(bd);
     if (i.code) { const cd=document.createElement('div'); cd.className='code'; cd.textContent='código ' + i.code; right.appendChild(cd); }
     el.append(dot, mid, right);
     const c = i.conf;
@@ -367,6 +369,7 @@ function renderList(){
       if (i.kind==='un' || (c.n && c.n !== i.title)) tag('Firmado: «' + c.n + '»');
       if (c.f) tag(new Date(c.f).toLocaleDateString('es-ES',{day:'numeric',month:'short'}));
       if ((c.no||'').trim()) tag(c.no, 'note');
+      if (i.part && !/no vienen?:/i.test(c.no||'')) tag('Falta saber quién no viene', 'note');
       el.appendChild(meta);
     }
     list.appendChild(el);
