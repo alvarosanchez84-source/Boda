@@ -91,6 +91,7 @@ main{max-width:640px;margin:0 auto;padding:16px 12px 40px}
   <p>Enseña tu número de cartón al presentador</p>
   <div class="code" id="cCode"></div>
   <p id="cPrize"></p>
+  <p id="cSent" style="font-weight:600"></p>
   <button id="cBack">Volver al cartón</button>
 </div></div>
 
@@ -121,6 +122,11 @@ h3{margin:0 0 10px;font-size:19px;font-weight:600;color:var(--wine)}
 .verdict{font:700 24px/1.1 Jost;margin:12px 0 8px}
 .ok{color:var(--sage)}.no{color:var(--wine)}
 .mini .cell{font-size:clamp(12px,2.6vw,17px)}
+.alerts{border:2px solid var(--wine);margin-bottom:22px;animation:pulse 1.2s 3}
+.alert{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.alert:first-child{border-top:0}
+.alert strong{font-size:20px;flex:1 1 220px}.alert span{font-weight:600}
+.alert button{background:var(--bg);border:1px solid var(--line)}
 .danger{background:transparent!important;color:var(--wine);border:1px solid var(--wine)!important}
 #modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:20px;z-index:9}
 #modal>div{background:#fff;border-radius:16px;padding:22px;max-width:380px}
@@ -135,6 +141,7 @@ a{color:var(--wine)}
   </div>
 </main>
 <main id="host" class="hide">
+  <section class="panel alerts hide" id="aBox"><h3>¡Han cantado!</h3><div id="aList"></div></section>
   <div class="stage">
     <section class="panel">
       <span class="phase" id="hPhase"></span>
@@ -246,7 +253,9 @@ async function guest(){
   };
   onChange=draw;
   $('gGrid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const x=+b.dataset.n;if(P.drawn.includes(x))return;m.has(x)?m.delete(x):m.add(x);draw()});
-  const claim=t=>{$('cTitle').textContent='¡'+t+'!';$('cCode').textContent='nº '+n;$('cPrize').textContent='Premio: '+(t=='Línea'?PRIZES.linea:PRIZES.bingo);$('claim').classList.remove('hide')};
+  const claim=async t=>{$('cTitle').textContent='¡'+t+'!';$('cCode').textContent='nº '+n;$('cPrize').textContent='Premio: '+(t=='Línea'?PRIZES.linea:PRIZES.bingo);$('cSent').textContent='Avisando al presentador…';$('claim').classList.remove('hide');
+    const {error}=await sb.rpc('bingo_cantar',{p_device:dev,p_tipo:t=='Línea'?'linea':'bingo'});
+    $('cSent').textContent=error?'No se ha podido avisar: grítalo bien fuerte 😉':'✔ El presentador ya lo sabe';};
   $('bLinea').onclick=()=>claim('Línea');$('bBingo').onclick=()=>claim('Bingo');
   $('cBack').onclick=()=>$('claim').classList.add('hide');
   draw();await loadP();live();
@@ -284,7 +293,7 @@ function host(info){
     if($('vOut').dataset.id)verify($('vOut').dataset.id);
   };
   onChange=render;
-  const act=async(a,v)=>{busy=true;render();try{const r=await admin(a,v);if(r&&r.drawn){P={drawn:r.drawn,phase:r.phase}}setInfo(r&&r.info);return r}catch(e){$('hStat').textContent='Sin conexión: vuelve a intentarlo'}finally{busy=false;render()}};
+  const act=async(a,v)=>{busy=true;render();try{const r=await admin(a,v);if(r&&r.drawn){P={drawn:r.drawn,phase:r.phase}}setInfo(r&&r.info);return r}catch(e){$('hStat').textContent='Sin conexión: vuelve a intentarlo'}finally{busy=false;onChange()}};
   $('hDraw').onclick=async()=>{const r=await act('sacar');if(r&&r.bola)say(r.bola)};
   $('hUndo').onclick=()=>act('deshacer');
   $('hNext').onclick=()=>act('fase');
@@ -305,6 +314,30 @@ function host(info){
   }
   $('vGo').onclick=()=>verify($('vCode').value);
   $('vCode').addEventListener('keydown',e=>{if(e.key=='Enter')verify($('vCode').value)});
+  // avisos de línea / bingo
+  let cantos=[],known=null;
+  const drawAlerts=()=>{
+    $('aBox').classList.toggle('hide',!cantos.length);
+    $('aList').innerHTML='';
+    const set=new Set(P.drawn);
+    cantos.forEach(c=>{const g=cardN(c.numero),hits=g.flat().filter(n=>n!=null&&set.has(n)).length;
+      const ok=c.tipo=='linea'?lineCount(g,set)>0:hits==15;
+      const d=document.createElement('div');d.className='alert';
+      d.innerHTML='<strong></strong><span></span><button data-a="ver">Ver cartón</button><button data-a="ok">Hecho</button>';
+      d.querySelector('strong').textContent='Cartón nº '+c.numero+' canta '+(c.tipo=='linea'?'LÍNEA':'BINGO');
+      const sp=d.querySelector('span');sp.textContent=ok?'✔ vale':'✘ no vale';sp.className=ok?'ok':'no';
+      d.querySelector('[data-a=ver]').onclick=()=>{$('vCode').value=c.numero;verify(c.numero);$('vOut').scrollIntoView({behavior:'smooth',block:'center'})};
+      d.querySelector('[data-a=ok]').onclick=async()=>{cantos=cantos.filter(x=>x.id!==c.id);drawAlerts();try{await admin('visto',c.id)}catch(e){}};
+      $('aList').append(d)});
+  };
+  const loadCantos=async()=>{const {data}=await sb.from('bingo_cantos').select('id,numero,tipo,created_at').eq('visto',false).order('created_at',{ascending:false});
+    if(!data)return;const ids=data.map(c=>c.id+'@'+c.created_at);
+    if(known&&ids.some(i=>!known.has(i))){const c=data[0];try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+      if(voice){try{const u=new SpeechSynthesisUtterance('¡Han cantado '+(c.tipo=='linea'?'línea':'bingo')+'! Cartón '+c.numero);u.lang='es-ES';speechSynthesis.speak(u)}catch(e){}}}
+    known=new Set(ids);cantos=data;drawAlerts()};
+  sb.channel('cantos').on('postgres_changes',{event:'*',schema:'public',table:'bingo_cantos'},loadCantos).subscribe();
+  setInterval(loadCantos,4000);loadCantos();
+  const oldRender=render;onChange=()=>{oldRender();drawAlerts()};
   setInfo(info);if(info&&info.drawn)P={drawn:info.drawn,phase:info.phase};
   render();live();
   setInterval(async()=>{try{setInfo((await admin('info')).info)}catch(e){}},10000);
