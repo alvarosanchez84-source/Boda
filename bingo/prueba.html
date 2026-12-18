@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bingo · Mesa de pruebas</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4ef;--ink:#262826;--mute:#5d625d;--sage:#5f7d58;--wine:#7d2e35;--soft:#eef2eb;--line:#dfe4d8}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px;text-align:center}
+h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:40px;margin:0}
+.bar{max-width:1240px;margin:14px auto;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input{font:inherit;min-height:44px;border-radius:10px}button{border:0;padding:0 14px;font-weight:600;cursor:pointer;background:var(--sage);color:#fff}
+input{border:1px solid var(--line);padding:0 10px;width:80px;font-size:16px}
+.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+#st{color:var(--mute);font-size:14px}
+.wall{max-width:1240px;margin:0 auto;padding:0 12px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.c{background:#fff;border:1px solid var(--wine);border-radius:10px;padding:8px}
+.c h2{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between}.c h2 small{color:var(--mute);font-weight:400}
+.g{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.g i{font-style:normal;aspect-ratio:1/1.1;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:600}
+.g i.e{background:var(--soft);border-color:transparent}.g i.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.c .b{display:flex;gap:6px;margin-top:8px}.c .b button{flex:1;min-height:38px;font-size:14px}.c .b button+button{background:var(--wine)}
+.c.win{box-shadow:0 0 0 3px #7d2e3555}
+.ok{color:var(--sage);font-weight:600}
+</style></head><body>
+<header><h1>Mesa de pruebas</h1><div id="st">Simula varios invitados desde un solo dispositivo</div></header>
+<div class="bar"><label for="n">Cartones:</label><input id="n" type="number" min="1" max="40" value="6"><button id="add">Repartir</button><button class="ghost" id="clr">Olvidar estos cartones</button><span id="last" style="margin-left:auto;font-weight:600"></span></div>
+<div class="wall" id="wall"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s);
+const sb=window.supabase.createClient('https://dbybxqnapvntefwpvucq.supabase.co','sb_publishable_8L43fHN4nA3OxkGPkvXvoQ_bkZG6gyO');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeCard(id){
+  const r=rng('boda-bingo-'+id);let rows;
+  for(;;){rows=[0,1,2].map(()=>shuffle([0,1,2,3,4,5,6,7,8],r).slice(0,5));const c=Array(9).fill(0);rows.flat().forEach(x=>c[x]++);if(c.every(x=>x>0))break}
+  const g=[0,1,2].map(()=>Array(9).fill(null));
+  for(let c=0;c<9;c++){const lo=c?c*10:1,hi=c==8?90:c*10+9,who=[0,1,2].filter(i=>rows[i].includes(c)),pool=[];
+    for(let n=lo;n<=hi;n++)pool.push(n);
+    const pick=shuffle(pool,r).slice(0,who.length).sort((a,b)=>a-b);who.forEach((ri,k)=>g[ri][c]=pick[k])}
+  return g;
+}
+const cache=[],seen=new Set(),sig=g=>g.flat().filter(x=>x!=null).join(',');
+function cardN(n){for(let i=cache.length+1;i<=n;i++){let k=0,g;do{g=makeCard('N'+i+(k?'-'+k:''));k++}while(seen.has(sig(g)));seen.add(sig(g));cache[i]=g}return cache[n]}
+const lineCount=(g,set)=>g.filter(r=>r.every(n=>n==null||set.has(n))).length;
+
+
+let mine=ls.get('bingo-prueba',[]),P={drawn:[],phase:'linea'},msg={};
+function draw(){
+  const set=new Set(P.drawn),last=P.drawn[P.drawn.length-1];
+  $('last').textContent=(last?'Última bola: '+last:'Aún no hay bolas')+' · '+(P.phase=='linea'?'se juega a línea':'se juega a bingo');
+  $('wall').innerHTML=mine.map((m,i)=>{const g=cardN(m.n),hits=g.flat().filter(x=>x!=null&&set.has(x)).length,ln=lineCount(g,set),win=P.phase=='linea'?ln>0:hits==15;
+    return `<div class="c${win?' win':''}"><h2>Cartón nº ${m.n}<small>${hits}/15 · ${ln} línea(s)</small></h2><div class="g">${g.flat().map(x=>x==null?'<i class="e"></i>':`<i class="${set.has(x)?'on':''}">${x}</i>`).join('')}</div>
+    <div class="b"><button data-i="${i}" data-t="linea">¡Línea!</button><button data-i="${i}" data-t="bingo">¡Bingo!</button></div><div class="ok">${msg[m.n]||''}</div></div>`}).join('');
+}
+$('wall').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b)return;const m=mine[+b.dataset.i];
+  const {data,error}=await sb.rpc('bingo_cantar',{p_device:m.dev,p_tipo:b.dataset.t});
+  msg[m.n]=error?'Error al avisar':data==null?'Este cartón ya no existe (se reiniciaron los cartones)':'✔ Aviso enviado al presentador';draw()});
+$('add').onclick=async()=>{const k=Math.min(40,Math.max(1,parseInt($('n').value)||1));$('st').textContent='Repartiendo…';
+  for(let i=0;i<k;i++){const dev='prueba-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const {data}=await sb.rpc('bingo_tomar_carton',{p_device:dev});
+    if(data==null){$('st').textContent='No quedan cartones (has llegado al máximo)';break}mine.push({n:data,dev});}
+  ls.set('bingo-prueba',mine);if($('st').textContent=='Repartiendo…')$('st').textContent='Cartones repartidos';draw()};
+$('clr').onclick=()=>{mine=[];msg={};ls.set('bingo-prueba',mine);draw()};
+async function load(){const {data}=await sb.from('bingo_partida').select('drawn,phase').eq('id',1).single();if(data){P=data;draw()}}
+sb.channel('p').on('postgres_changes',{event:'*',schema:'public',table:'bingo_partida'},p=>{if(p.new&&p.new.drawn){P=p.new;draw()}}).subscribe();
+setInterval(load,5000);load();draw();
+}
+</script></body></html>
