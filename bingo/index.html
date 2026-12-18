@@ -226,11 +226,12 @@ async function guest(){
   let dev=ls.get('bingo-device',null);
   if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));ls.set('bingo-device',dev)}
   let n=ls.get('bingo-carton',0);
-  if(!n){
-    const {data,error}=await sb.rpc('bingo_tomar_carton',{p_device:dev});
-    if(error){$('gMsg').innerHTML='<h2>Ups</h2><p>No hay conexión. Vuelve a abrir el enlace en un momento.</p>';return}
-    if(data==null){$('gMsg').innerHTML='<h2>¡Completo!</h2><p>Ya se han repartido todos los cartones.</p>';return}
-    n=data;ls.set('bingo-carton',n);
+  // Siempre se confirma con el servidor: si se reiniciaron los cartones, este móvil recibe uno nuevo
+  const {data,error}=await sb.rpc('bingo_tomar_carton',{p_device:dev});
+  if(error&&!n){$('gMsg').innerHTML='<h2>Ups</h2><p>No hay conexión. Vuelve a abrir el enlace en un momento.</p>';return}
+  if(!error){
+    if(data==null){ls.set('bingo-carton',0);$('gMsg').innerHTML='<h2>¡Completo!</h2><p>Ya se han repartido todos los cartones.</p>';return}
+    if(data!==n){try{localStorage.removeItem('bingo-marks-'+n)}catch(e){}n=data;ls.set('bingo-carton',n)}
   }
   const g=cardN(n),key='bingo-marks-'+n;let m=new Set(ls.get(key,[])),lastLen=-1;
   $('gMsg').classList.add('hide');$('gPlay').classList.remove('hide');
