@@ -144,6 +144,10 @@ h3{margin:0 0 10px;font-size:19px;font-weight:600;color:var(--wine)}
 .alert:first-child{border-top:0}
 .alert strong{font-size:20px;flex:1 1 220px}.alert span{font-weight:600}
 .alert button{background:var(--bg);border:1px solid var(--line)}
+.mp{border:2px solid var(--wine);background:#fbf3f4;margin-bottom:22px}
+.mp.live{box-shadow:0 0 0 4px #7d2e3533}
+.mph{font-size:24px!important;margin-bottom:4px!important}.mph span{font:400 30px/1 "Great Vibes",cursive;color:var(--ink);margin-left:6px}
+.mp .row button{min-height:52px;font-size:17px}
 .danger{background:transparent!important;color:var(--wine);border:1px solid var(--wine)!important}
 #modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:20px;z-index:9}
 #modal>div{background:#fff;border-radius:16px;padding:22px;max-width:380px}
@@ -159,6 +163,20 @@ a{color:var(--wine)}
 </main>
 <main id="host" class="hide">
   <section class="panel alerts hide" id="aBox"><h3>¡Han cantado!</h3><div id="aList"></div></section>
+  <section class="panel mp" id="mpBox">
+    <h3 class="mph">¿Quién es más probable? <span>Álvaro o Dani</span></h3>
+    <p class="note" id="mpState">Lanza una pregunta y a los invitados les salta encima del cartón para votar Álvaro o Dani.</p>
+    <p style="font-size:20px;font-weight:600;margin:6px 0" id="mpQ"></p>
+    <div class="res hide" id="mpRes" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center"><div style="background:var(--soft);border-radius:12px;padding:8px">Álvaro<b id="mpA" style="display:block;font-size:28px;color:var(--wine)"></b></div><div style="background:var(--soft);border-radius:12px;padding:8px">Dani<b id="mpD" style="display:block;font-size:28px;color:var(--wine)"></b></div></div>
+    <div class="check" style="margin-top:10px"><select id="mpSel" style="flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:16px;background:#fff"></select></div>
+    <div class="check" style="margin-top:8px"><input id="mpFree" placeholder="…o escribe tu propia pregunta" autocomplete="off"></div>
+    <div class="row">
+      <button id="mpGo" style="background:var(--sage);color:#fff;border:0">Lanzar pregunta</button>
+      <button id="mpClose" style="background:var(--wine);color:#fff;border:0">Cerrar y ver resultado</button>
+      <button id="mpOff">Quitar pregunta</button>
+    </div>
+    <p class="note" style="margin-top:10px">Pantalla grande: <a href="probable.html#pantalla" target="_blank">abrir</a></p>
+  </section>
   <div class="stage">
     <section class="panel">
       <span class="phase" id="hPhase"></span>
@@ -174,20 +192,6 @@ a{color:var(--wine)}
     </section>
     <section class="panel"><h3>Bolas que han salido</h3><div class="board" id="hBoard"></div></section>
   </div>
-  <section class="panel" id="mpBox" style="margin-top:22px">
-    <h3>¿Quién es más probable? (pregunta rápida)</h3>
-    <p class="note" id="mpState">Lanza una pregunta y a los invitados les salta encima del cartón para votar Álvaro o Dani.</p>
-    <p style="font-size:20px;font-weight:600;margin:6px 0" id="mpQ"></p>
-    <div class="res hide" id="mpRes" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center"><div style="background:var(--soft);border-radius:12px;padding:8px">Álvaro<b id="mpA" style="display:block;font-size:28px;color:var(--wine)"></b></div><div style="background:var(--soft);border-radius:12px;padding:8px">Dani<b id="mpD" style="display:block;font-size:28px;color:var(--wine)"></b></div></div>
-    <div class="check" style="margin-top:10px"><select id="mpSel" style="flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:16px;background:#fff"></select></div>
-    <div class="check" style="margin-top:8px"><input id="mpFree" placeholder="…o escribe tu propia pregunta" autocomplete="off"></div>
-    <div class="row">
-      <button id="mpGo" style="background:var(--sage);color:#fff;border:0">Lanzar pregunta</button>
-      <button id="mpClose" style="background:var(--wine);color:#fff;border:0">Cerrar y ver resultado</button>
-      <button id="mpOff">Quitar pregunta</button>
-    </div>
-    <p class="note" style="margin-top:10px">Pantalla grande: <a href="probable.html#pantalla" target="_blank">abrir</a></p>
-  </section>
   <div class="tools">
     <section class="panel">
       <h3>Comprobar un cartón</h3>
@@ -392,7 +396,7 @@ function host(info){
     $('mpQ').textContent=M.pregunta||'';
     $('mpState').textContent=M.abierta?'Votación abierta · '+(MR.total||0)+' votos':M.mostrar?'Resultado en pantalla · '+(MR.total||0)+' votos':'Lanza una pregunta y a los invitados les salta encima del cartón para votar Álvaro o Dani.';
     $('mpRes').classList.toggle('hide',!(M.mostrar&&MR.a!=null));$('mpA').textContent=MR.a??'';$('mpD').textContent=MR.d??'';
-    $('mpClose').disabled=!M.abierta;$('mpOff').disabled=!M.pregunta;
+    $('mpClose').disabled=!M.abierta;$('mpBox').classList.toggle('live',!!M.abierta);$('mpOff').disabled=!M.pregunta;
   };
   const mpLoad=async()=>{const [e,r]=await Promise.all([sb.from('mp_estado').select('ronda,pregunta,abierta,mostrar').eq('id',1).single(),sb.rpc('mp_resultados')]);if(e.data)M=e.data;if(r.data)MR=r.data;mpDraw()};
   const mpAct=async(a,t)=>{try{const {data,error}=await sb.rpc('mp_admin',{p_pin:PIN,p_accion:a,p_texto:t??null});if(error)throw error;M=data}catch(e){$('mpState').textContent='Sin conexión: vuelve a intentarlo'}await mpLoad()};
