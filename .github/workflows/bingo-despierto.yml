@@ -1,0 +1,12 @@
+name: Mantener despierto el bingo
+on:
+  schedule:
+    - cron: '17 9 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS "https://dbybxqnapvntefwpvucq.supabase.co/rest/v1/bingo_partida?select=id" \
+            -H "apikey: sb_publishable_8L43fHN4nA3OxkGPkvXvoQ_bkZG6gyO"
