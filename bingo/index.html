@@ -174,6 +174,20 @@ a{color:var(--wine)}
     </section>
     <section class="panel"><h3>Bolas que han salido</h3><div class="board" id="hBoard"></div></section>
   </div>
+  <section class="panel" id="mpBox" style="margin-top:22px">
+    <h3>¿Quién es más probable? (pregunta rápida)</h3>
+    <p class="note" id="mpState">Lanza una pregunta y a los invitados les salta encima del cartón para votar Álvaro o Dani.</p>
+    <p style="font-size:20px;font-weight:600;margin:6px 0" id="mpQ"></p>
+    <div class="res hide" id="mpRes" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center"><div style="background:var(--soft);border-radius:12px;padding:8px">Álvaro<b id="mpA" style="display:block;font-size:28px;color:var(--wine)"></b></div><div style="background:var(--soft);border-radius:12px;padding:8px">Dani<b id="mpD" style="display:block;font-size:28px;color:var(--wine)"></b></div></div>
+    <div class="check" style="margin-top:10px"><select id="mpSel" style="flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-size:16px;background:#fff"></select></div>
+    <div class="check" style="margin-top:8px"><input id="mpFree" placeholder="…o escribe tu propia pregunta" autocomplete="off"></div>
+    <div class="row">
+      <button id="mpGo" style="background:var(--sage);color:#fff;border:0">Lanzar pregunta</button>
+      <button id="mpClose" style="background:var(--wine);color:#fff;border:0">Cerrar y ver resultado</button>
+      <button id="mpOff">Quitar pregunta</button>
+    </div>
+    <p class="note" style="margin-top:10px">Pantalla grande: <a href="probable.html#pantalla" target="_blank">abrir</a></p>
+  </section>
   <div class="tools">
     <section class="panel">
       <h3>Comprobar un cartón</h3>
@@ -356,6 +370,38 @@ function host(info){
   }
   $('vGo').onclick=()=>verify($('vCode').value);
   $('vCode').addEventListener('keydown',e=>{if(e.key=='Enter')verify($('vCode').value)});
+  // pregunta rápida «¿Quién es más probable?»
+  const DEFAULT=[
+'¿Quién es más probable que llegue tarde a su propia boda?',
+'¿Quién es más probable que llore primero hoy?',
+'¿Quién es más probable que se pierda aunque lleve GPS?',
+'¿Quién es más probable que ronque más fuerte?',
+'¿Quién es más probable que se quede dormido en el sofá viendo una peli?',
+'¿Quién es más probable que se coma lo que queda en el plato del otro?',
+'¿Quién es más probable que tarde más en arreglarse?',
+'¿Quién es más probable que pida perdón primero tras una discusión?',
+'¿Quién es más probable que compre algo absurdo por internet?',
+'¿Quién es más probable que se olvide de un aniversario?',
+'¿Quién es más probable que sea el último en irse de la fiesta?',
+'¿Quién es más probable que acabe bailando encima de una silla?',
+'¿Quién es más probable que organice el próximo viaje?',
+'¿Quién manda más en casa?'];
+  const QS=ls.get('mp-preguntas',DEFAULT);let used=new Set(ls.get('mp-usadas',[])),M={},MR={};
+  const fillSel=()=>{$('mpSel').innerHTML='';QS.forEach(q=>{const o=document.createElement('option');o.value=q;o.textContent=(used.has(q)?'✓ ':'')+q;$('mpSel').append(o)});const f=QS.find(q=>!used.has(q));if(f)$('mpSel').value=f};
+  const mpDraw=()=>{
+    $('mpQ').textContent=M.pregunta||'';
+    $('mpState').textContent=M.abierta?'Votación abierta · '+(MR.total||0)+' votos':M.mostrar?'Resultado en pantalla · '+(MR.total||0)+' votos':'Lanza una pregunta y a los invitados les salta encima del cartón para votar Álvaro o Dani.';
+    $('mpRes').classList.toggle('hide',!(M.mostrar&&MR.a!=null));$('mpA').textContent=MR.a??'';$('mpD').textContent=MR.d??'';
+    $('mpClose').disabled=!M.abierta;$('mpOff').disabled=!M.pregunta;
+  };
+  const mpLoad=async()=>{const [e,r]=await Promise.all([sb.from('mp_estado').select('ronda,pregunta,abierta,mostrar').eq('id',1).single(),sb.rpc('mp_resultados')]);if(e.data)M=e.data;if(r.data)MR=r.data;mpDraw()};
+  const mpAct=async(a,t)=>{try{const {data,error}=await sb.rpc('mp_admin',{p_pin:PIN,p_accion:a,p_texto:t??null});if(error)throw error;M=data}catch(e){$('mpState').textContent='Sin conexión: vuelve a intentarlo'}await mpLoad()};
+  $('mpGo').onclick=()=>{const q=$('mpFree').value.trim()||$('mpSel').value;if(!q)return;if(!$('mpFree').value.trim()){used.add(q);ls.set('mp-usadas',[...used])}$('mpFree').value='';fillSel();mpAct('abrir',q)};
+  $('mpClose').onclick=()=>mpAct('cerrar');
+  $('mpOff').onclick=()=>mpAct('apagar');
+  fillSel();mpLoad();setInterval(mpLoad,3000);
+  sb.channel('mp-hb').on('postgres_changes',{event:'*',schema:'public',table:'mp_estado'},mpLoad).subscribe();
+
   // avisos de línea / bingo
   let cantos=[],known=null;
   const drawAlerts=()=>{
