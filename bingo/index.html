@@ -70,6 +70,16 @@ main{max-width:640px;margin:0 auto;padding:16px 12px 40px}
 @keyframes pulse{50%{transform:scale(1.04)}}
 .drawnlist{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}
 .drawnlist i{font-style:normal;font-size:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+#vote{position:fixed;inset:0;background:#fff;z-index:8;display:grid;place-items:center;padding:24px;text-align:center}
+.vin{max-width:520px;width:100%}
+.vk{letter-spacing:.2em;text-transform:uppercase;color:var(--wine);font-weight:600;font-size:14px;margin:0}
+.vq{font-size:clamp(26px,7vw,38px);font-weight:600;line-height:1.2;margin:14px 0 24px}
+.vb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vb button{min-height:110px;font:400 clamp(40px,11vw,56px)/1 "Great Vibes",cursive;background:var(--sage);color:#fff;border-radius:18px}
+.vb button+button{background:var(--wine)}
+.vb button.sel{outline:5px solid var(--ink);outline-offset:3px}
+.vs{min-height:1.5em;font-weight:600;margin:16px 0 4px}
+.vx{background:transparent;color:var(--mute);text-decoration:underline}
 #claim{position:fixed;inset:0;background:var(--wine);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;z-index:9}
 #claim h2{font-size:clamp(60px,18vw,110px)}
 #claim .code{font:700 clamp(46px,15vw,90px)/1 Jost;background:#fff;color:var(--wine);border-radius:18px;padding:14px 26px;margin:16px auto;display:inline-block}
@@ -86,6 +96,13 @@ main{max-width:640px;margin:0 auto;padding:16px 12px 40px}
     <div class="drawnlist" id="gDrawn"></div>
   </div>
 </main>
+<div id="vote" class="hide"><div class="vin">
+  <p class="vk">¿Quién es más probable?</p>
+  <p class="vq" id="vQ"></p>
+  <div class="vb"><button data-v="A">Álvaro</button><button data-v="D">Dani</button></div>
+  <p class="vs" id="vS"></p>
+  <button class="vx" id="vX">Volver al bingo</button>
+</div></div>
 <div id="claim" class="hide"><div>
   <h2 id="cTitle"></h2>
   <p>Enseña tu número de cartón al presentador</p>
@@ -169,6 +186,7 @@ a{color:var(--wine)}
       <p class="note">El primero que entra se lleva el nº 1, el siguiente el 2… Cada móvil se queda siempre con el suyo y no hay dos cartones iguales.</p>
       <label class="note" for="cMax">Máximo de cartones (invitados)</label>
       <div class="check"><input id="cMax" type="number" min="1" max="2000" inputmode="numeric"><button id="cMaxGo">Guardar</button></div>
+      <p class="note" style="margin-top:14px">Juego «¿Quién es más probable?»: <a href="probable.html" target="_blank">presentador</a> · <a href="probable.html#pantalla" target="_blank">pantalla</a></p>
       <p class="note" style="margin-top:14px">Cartel con el QR: <a href="cartel.html" target="_blank">abrir para imprimir</a></p>
       <p class="note">Para probar: <a href="prueba.html" target="_blank">mesa de pruebas</a> (varios cartones a la vez en una pantalla) o <a href="./#nuevo" target="_blank">un cartón nuevo</a> como si fueras otro invitado. Antes de la boda pulsa los dos botones de abajo para dejarlo todo a cero.</p>
     </section>
@@ -225,6 +243,7 @@ async function guest(){
   $('guest').classList.remove('hide');
   let dev=ls.get('bingo-device',null);
   if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));ls.set('bingo-device',dev)}
+  votes(dev);
   let n=ls.get('bingo-carton',0);
   // Siempre se confirma con el servidor: si se reiniciaron los cartones, este móvil recibe uno nuevo
   const {data,error}=await sb.rpc('bingo_tomar_carton',{p_device:dev});
@@ -260,6 +279,28 @@ async function guest(){
   $('bLinea').onclick=()=>claim('Línea');$('bBingo').onclick=()=>claim('Bingo');
   $('cBack').onclick=()=>$('claim').classList.add('hide');
   draw();await loadP();live();
+}
+
+// ---------------- VOTACIÓN «¿Quién es más probable?» ----------------
+function votes(dev){
+  let E={ronda:0,abierta:false},closedFor=0;
+  const show=()=>{
+    const mine=ls.get('mp-voto-'+E.ronda,null);
+    const on=E.abierta&&E.pregunta&&closedFor!==E.ronda;
+    $('vote').classList.toggle('hide',!on);if(!on)return;
+    $('vQ').textContent=E.pregunta;
+    document.querySelectorAll('#vote [data-v]').forEach(b=>b.classList.toggle('sel',b.dataset.v===mine));
+    $('vS').textContent=mine?'¡Votado! Mira la pantalla. Puedes cambiar tu voto.':'';
+  };
+  const load=async()=>{const {data}=await sb.from('mp_estado').select('ronda,pregunta,abierta').eq('id',1).single();if(data){E=data;show()}};
+  document.querySelectorAll('#vote [data-v]').forEach(b=>b.onclick=async()=>{
+    $('vS').textContent='Enviando…';const {data,error}=await sb.rpc('mp_votar',{p_device:dev,p_voto:b.dataset.v});
+    if(error){$('vS').textContent='No se ha podido enviar, prueba otra vez';return}
+    if(data===false){$('vS').textContent='La votación ya se ha cerrado';return}
+    ls.set('mp-voto-'+E.ronda,b.dataset.v);show();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}});
+  $('vX').onclick=()=>{closedFor=E.ronda;show()};
+  sb.channel('mp-g').on('postgres_changes',{event:'*',schema:'public',table:'mp_estado'},load).subscribe();
+  setInterval(load,5000);load();
 }
 
 // ---------------- PRESENTADOR ----------------

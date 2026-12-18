@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Álvaro y Dani · ¿Quién es más probable?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4ef;--ink:#262826;--mute:#5d625d;--sage:#5f7d58;--wine:#7d2e35;--soft:#eef2eb;--line:#dfe4d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif}
+h1,.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:600;cursor:pointer;background:var(--sage);color:#fff}
+button:disabled{opacity:.45}
+input,textarea{font-size:16px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px}
+.hide{display:none!important}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- Presentador ---- */
+.top{background:#fff;border-bottom:1px solid var(--line);text-align:center;padding:14px 16px}
+.top h1{font-size:40px}.top small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+h3{margin:0 0 10px;font-size:19px;font-weight:600;color:var(--wine)}
+.now{font-size:24px;font-weight:600;line-height:1.25;margin:4px 0 10px}
+.state{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600;background:var(--soft)}
+.state.open{background:var(--wine);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row button{flex:1 1 160px}
+.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.qs{list-style:none;margin:0;padding:0}
+.qs li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.qs li:first-child{border-top:0}.qs li span{flex:1}.qs li.done span{color:var(--mute);text-decoration:line-through}
+.qs button{min-height:38px;flex:none}
+textarea{width:100%;min-height:160px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;text-align:center}
+.res div{background:var(--soft);border-radius:12px;padding:10px}.res b{display:block;font-size:30px;color:var(--wine)}
+
+/* ---- Pantalla ---- */
+body.screen{background:#fff;overflow:hidden}
+.scr{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:3vh 4vw;text-align:center}
+.scr header h1{font-size:clamp(40px,6vw,90px)}
+.scr header p{margin:0;letter-spacing:.3em;text-transform:uppercase;color:var(--wine);font-weight:600;font-size:clamp(14px,1.6vw,24px)}
+.scr .q{align-self:center;font-weight:600;font-size:clamp(30px,4.6vw,76px);line-height:1.15;max-width:22ch;margin:0 auto}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:end;margin-top:3vh}
+.side{display:flex;flex-direction:column;align-items:center;gap:1.2vh}
+.side .name{font-family:"Great Vibes",cursive;font-size:clamp(44px,6vw,110px);line-height:1}
+.track{width:100%;height:clamp(26px,4.2vh,56px);background:var(--soft);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.A .fill{background:var(--sage)}.D .fill{background:var(--wine)}
+.pct{font-weight:700;font-size:clamp(30px,4vw,70px);min-height:1.2em}
+.win .name{animation:wob 1s ease 2}
+@keyframes wob{30%{transform:scale(1.15) rotate(-3deg)}60%{transform:scale(1.1) rotate(3deg)}}
+.scr footer{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:clamp(14px,1.5vw,24px)}
+#sQr{background:#fff;padding:6px}#sQr img,#sQr canvas{width:clamp(90px,11vw,170px);height:auto;display:block}
+.idle{align-self:center}
+.idle .q{font-size:clamp(28px,4vw,64px)}
+</style>
+</head>
+<body>
+
+<!-- ======== PANTALLA ======== -->
+<div class="scr hide" id="screen">
+  <header><h1>Álvaro y Dani</h1><p>¿Quién es más probable?</p></header>
+  <div class="idle" id="sIdle"><p class="q">Preparad los móviles…</p><p class="note" style="font-size:clamp(16px,1.8vw,28px)">Escanead el QR del abanico</p></div>
+  <div id="sGame" class="hide" style="align-self:center">
+    <p class="q" id="sQ"></p>
+    <div class="duel">
+      <div class="side A" id="sA"><div class="pct" id="pA"></div><div class="track"><div class="fill" id="fA"></div></div><div class="name">Álvaro</div></div>
+      <div class="side D" id="sD"><div class="pct" id="pD"></div><div class="track"><div class="fill" id="fD"></div></div><div class="name">Dani</div></div>
+    </div>
+  </div>
+  <footer><span id="sCount"></span><div id="sQr"></div></footer>
+</div>
+
+<!-- ======== PRESENTADOR ======== -->
+<div id="hostWrap" class="hide">
+<div class="top"><h1>¿Quién es más probable?</h1><small>Álvaro o Dani · presentador</small></div>
+<main>
+  <section class="panel" id="pinBox">
+    <h3>Entrar</h3>
+    <div class="row" style="margin-top:0"><input id="pinIn" type="password" inputmode="numeric" placeholder="PIN" style="flex:1"><button id="pinGo" style="flex:none">Entrar</button></div>
+    <p class="note" id="pinErr"></p>
+  </section>
+  <div id="host" class="hide">
+    <section class="panel">
+      <span class="state" id="hState"></span>
+      <p class="now" id="hQ">Ninguna pregunta en marcha</p>
+      <p class="note" id="hCount"></p>
+      <div class="res hide" id="hRes"><div>Álvaro<b id="rA"></b></div><div>Dani<b id="rD"></b></div></div>
+      <div class="row">
+        <button id="hClose" style="background:var(--wine)">Cerrar votación y mostrar</button>
+        <button id="hNext">Lanzar la siguiente</button>
+        <button class="ghost" id="hOff">Quitar de la pantalla</button>
+      </div>
+      <p class="note" style="margin-top:12px">Pantalla grande: abre <a id="scrLink" href="#pantalla" target="_blank">esta dirección</a> en el portátil conectado al proyector y pulsa F11.</p>
+    </section>
+    <section class="panel">
+      <h3>Preguntas</h3>
+      <ul class="qs" id="qList"></ul>
+      <details style="margin-top:12px"><summary>Editar preguntas</summary>
+        <p class="note">Una por línea. Se guardan en este dispositivo.</p>
+        <textarea id="qEdit"></textarea>
+        <div class="row"><button id="qSave">Guardar</button><button class="ghost" id="qDefault">Volver a las de ejemplo</button></div>
+      </details>
+    </section>
+    <section class="panel"><div class="row" style="margin-top:0"><button class="ghost" id="hReset" style="color:var(--wine);border-color:var(--wine)">Borrar todas las votaciones (empezar de cero)</button></div></section>
+  </div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s);
+const sb=window.supabase.createClient('https://dbybxqnapvntefwpvucq.supabase.co','sb_publishable_8L43fHN4nA3OxkGPkvXvoQ_bkZG6gyO');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DEFAULT=[
+'¿Quién es más probable que llegue tarde a su propia boda?',
+'¿Quién es más probable que llore primero hoy?',
+'¿Quién es más probable que se pierda aunque lleve GPS?',
+'¿Quién es más probable que ronque más fuerte?',
+'¿Quién es más probable que se quede dormido en el sofá viendo una peli?',
+'¿Quién es más probable que se coma lo que queda en el plato del otro?',
+'¿Quién es más probable que tarde más en arreglarse?',
+'¿Quién es más probable que pida perdón primero tras una discusión?',
+'¿Quién es más probable que compre algo absurdo por internet?',
+'¿Quién es más probable que se olvide de un aniversario?',
+'¿Quién es más probable que sea el último en irse de la fiesta?',
+'¿Quién es más probable que acabe bailando encima de una silla?',
+'¿Quién es más probable que organice el próximo viaje?',
+'¿Quién manda más en casa?'];
+let E={ronda:0,pregunta:null,abierta:false,mostrar:false},R={total:0,a:null,d:null};
+async function loadE(){const {data}=await sb.from('mp_estado').select('ronda,pregunta,abierta,mostrar').eq('id',1).single();if(data){E=data}}
+async function loadR(){const {data}=await sb.rpc('mp_resultados');if(data)R=data}
+
+// ---------- PANTALLA ----------
+function screen(){
+  document.body.classList.add('screen');$('screen').classList.remove('hide');
+  const base=location.href.split('/bingo/')[0]+'/bingo/';
+  try{new QRCode($('sQr'),{text:base,width:300,height:300,colorDark:'#262826'})}catch(e){}
+  let shownRonda=-1,revealed=false;
+  const draw=()=>{
+    const on=!!E.pregunta;
+    $('sIdle').classList.toggle('hide',on);$('sGame').classList.toggle('hide',!on);
+    $('sCount').textContent=on?(R.total+(R.total==1?' voto':' votos')+(E.abierta?' · ¡votad ya!':'')):'';
+    if(!on)return;
+    if(E.ronda!==shownRonda){shownRonda=E.ronda;revealed=false;$('sQ').textContent=E.pregunta;
+      for(const k of ['A','D']){$('f'+k).style.width='0';$('p'+k).textContent='';$('s'+k).classList.remove('win')}}
+    if(E.mostrar&&R.a!=null&&!revealed){revealed=true;const t=Math.max(1,R.a+R.d),pa=Math.round(R.a*100/t),pd=R.a+R.d?100-pa:0;
+      requestAnimationFrame(()=>{$('fA').style.width=pa+'%';$('fD').style.width=pd+'%'});
+      setTimeout(()=>{$('pA').textContent=pa+'%';$('pD').textContent=pd+'%';if(R.a!==R.d)$(R.a>R.d?'sA':'sD').classList.add('win')},1200)}
+    if(!E.mostrar&&revealed){revealed=false;for(const k of ['A','D']){$('f'+k).style.width='0';$('p'+k).textContent='';$('s'+k).classList.remove('win')}}
+  };
+  const tick=async()=>{await Promise.all([loadE(),loadR()]);draw()};
+  sb.channel('mp-s').on('postgres_changes',{event:'*',schema:'public',table:'mp_estado'},tick).subscribe();
+  setInterval(tick,2000);tick();
+}
+
+// ---------- PRESENTADOR ----------
+let PIN=ls.get('bingo-pin','');
+const admin=async(a,t)=>{const {data,error}=await sb.rpc('mp_admin',{p_pin:PIN,p_accion:a,p_texto:t??null});if(error)throw error;return data};
+function hostLogin(){
+  $('hostWrap').classList.remove('hide');
+  const go=async()=>{PIN=$('pinIn').value.trim();try{E=await admin('info');ls.set('bingo-pin',PIN);$('pinBox').classList.add('hide');host()}catch(e){$('pinErr').textContent='PIN incorrecto o sin conexión'}};
+  $('pinGo').onclick=go;$('pinIn').addEventListener('keydown',e=>{if(e.key=='Enter')go()});
+  if(PIN){$('pinIn').value=PIN;go()}
+}
+function host(){
+  $('host').classList.remove('hide');
+  let Q=ls.get('mp-preguntas',DEFAULT),used=new Set(ls.get('mp-usadas',[]));
+  const drawQ=()=>{
+    $('qList').innerHTML='';
+    Q.forEach((q,i)=>{const li=document.createElement('li');if(used.has(q))li.className='done';
+      li.innerHTML='<span></span><button>Lanzar</button>';li.querySelector('span').textContent=q;
+      li.querySelector('button').onclick=()=>launch(q);$('qList').append(li)});
+    $('qEdit').value=Q.join('\n');
+  };
+  const draw=()=>{
+    $('hQ').textContent=E.pregunta||'Ninguna pregunta en marcha';
+    $('hState').textContent=E.abierta?'Votación abierta':E.mostrar?'Resultado en pantalla':'Parado';
+    $('hState').className='state'+(E.abierta?' open':'');
+    $('hCount').textContent=E.pregunta?R.total+' votos':'';
+    $('hRes').classList.toggle('hide',!(E.mostrar&&R.a!=null));
+    $('rA').textContent=R.a??'';$('rD').textContent=R.d??'';
+    $('hClose').disabled=!E.abierta;
+    $('hClose').textContent=E.abierta?'Cerrar votación y mostrar':'Cerrar votación y mostrar';
+  };
+  const act=async(a,t)=>{try{E=await admin(a,t);await loadR()}catch(e){$('hCount').textContent='Sin conexión: vuelve a intentarlo'}draw()};
+  const launch=q=>{used.add(q);ls.set('mp-usadas',[...used]);drawQ();act('abrir',q)};
+  $('hClose').onclick=()=>act('cerrar');
+  $('hNext').onclick=()=>{const q=Q.find(x=>!used.has(x));if(q)launch(q);else $('hCount').textContent='No quedan preguntas sin usar'};
+  $('hOff').onclick=()=>act('apagar');
+  $('hReset').onclick=()=>{if($('hReset').dataset.armed){delete $('hReset').dataset.armed;used=new Set();ls.set('mp-usadas',[]);drawQ();act('reset');$('hReset').textContent='Borrar todas las votaciones (empezar de cero)';return}
+    $('hReset').dataset.armed=1;$('hReset').textContent='Pulsa otra vez para borrar todo';setTimeout(()=>{delete $('hReset').dataset.armed;$('hReset').textContent='Borrar todas las votaciones (empezar de cero)'},4000)};
+  $('qSave').onclick=()=>{Q=$('qEdit').value.split('\n').map(s=>s.trim()).filter(Boolean);ls.set('mp-preguntas',Q);drawQ()};
+  $('qDefault').onclick=()=>{Q=DEFAULT.slice();ls.set('mp-preguntas',Q);drawQ()};
+  $('scrLink').href=location.pathname+'#pantalla';
+  drawQ();draw();
+  const tick=async()=>{await Promise.all([loadE(),loadR()]);draw()};
+  sb.channel('mp-h').on('postgres_changes',{event:'*',schema:'public',table:'mp_estado'},tick).subscribe();
+  setInterval(tick,2000);tick();
+}
+
+if(location.hash=='#pantalla')screen();else hostLogin();
+addEventListener('hashchange',()=>location.reload());
+}
+</script>
+</body>
+</html>
