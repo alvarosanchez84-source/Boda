@@ -283,7 +283,7 @@ async function guest(){
 
 // ---------------- VOTACIÓN «¿Quién es más probable?» ----------------
 function votes(dev){
-  let E={ronda:0,abierta:false},closedFor=0;
+  let E={ronda:0,abierta:false},closedFor=ls.get('mp-cerrada',0);
   const show=()=>{
     const mine=ls.get('mp-voto-'+E.ronda,null);
     const on=E.abierta&&E.pregunta&&closedFor!==E.ronda;
@@ -298,7 +298,7 @@ function votes(dev){
     if(error){$('vS').textContent='No se ha podido enviar, prueba otra vez';return}
     if(data===false){$('vS').textContent='La votación ya se ha cerrado';return}
     ls.set('mp-voto-'+E.ronda,b.dataset.v);show();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}});
-  $('vX').onclick=()=>{closedFor=E.ronda;show()};
+  $('vX').onclick=()=>{closedFor=E.ronda;ls.set('mp-cerrada',closedFor);show()};
   sb.channel('mp-g').on('postgres_changes',{event:'*',schema:'public',table:'mp_estado'},load).subscribe();
   setInterval(load,5000);load();
 }
